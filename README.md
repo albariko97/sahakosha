@@ -1,8 +1,8 @@
-[<img alt="Spliit" height="60" src="https://github.com/spliit-app/spliit/blob/main/public/logo-with-text.png?raw=true" />](https://spliit.app)
+# Sahakosha
 
-Spliit is a free and open source alternative to Splitwise. You can either use the official instance at [Spliit.app](https://spliit.app), or deploy your own instance:
+Sahakosha is a free and open source toolkit to share and track household and couple finances: shared expenses, balances, reimbursements and more. Deploy your own instance (see [Run in a container](#run-in-a-container) and the sections below).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fspliit-app%2Fspliit&project-name=my-spliit-instance&repository-name=my-spliit-instance&stores=%5B%7B%22type%22%3A%22postgres%22%7D%5D&)
+> Sahakosha is a fork of [Spliit](https://github.com/spliit-app/spliit) by Sebastien Castiel and contributors. See [Credits](#credits).
 
 ## Features
 
@@ -36,23 +36,19 @@ Spliit is a free and open source alternative to Splitwise. You can either use th
 ## Contribute
 
 The project is open to contributions. Feel free to open an issue or even a pull-request! 
-Join the discussion in [the Spliit Discord server](https://discord.gg/YSyVXbwvSY).
+Join the discussion in [the original Spliit Discord server](https://discord.gg/YSyVXbwvSY) for questions about the upstream project.
 
 ### Contribute financially
 
-Spliit is free, open source, and has no ads. Hosting, database and API costs are
-paid for by donations. If you want to help keep it that way, you can:
+Sahakosha is free, open source, and has no ads. If you would like to support the
+project it is built on, you can support the original Spliit authors:
 
-- 🧡 [Support us on Open Collective](https://opencollective.com/spliit) — recurring or one-time,
-  with a public and transparent ledger of what comes in and what it is spent on, or
-- 💜 [Sponsor me (Sebastien)](https://github.com/sponsors/scastiel).
-
-Contributions of any size are appreciated, and so is simply telling people about
-the project.
+- 🧡 [Spliit on Open Collective](https://opencollective.com/spliit) — recurring or one-time,
+- 💜 [Sponsor Sebastien Castiel](https://github.com/sponsors/scastiel).
 
 ### Translation
 
-The project's translations are managed using [our Weblate project](https://hosted.weblate.org/projects/spliit/spliit/). 
+The translations are inherited from Spliit, whose [Weblate project](https://hosted.weblate.org/projects/spliit/spliit/) manages them upstream. 
 You can easily add missing translations to the project or even add a new language!
 Here is the current state of translation:
 
@@ -113,7 +109,7 @@ triggered manually and runs automatically on release tags.
 
 1. Run `npm run build-image` to build the docker image from the Dockerfile
 2. Copy the file `container.env.example` as `container.env`
-3. Run `npm run start-container` to start the postgres and the spliit2 containers
+3. Run `npm run start-container` to start the postgres and the sahakosha containers
 4. You can access the app by browsing to http://localhost:3000
 
 ## Run with Docker compose
@@ -221,7 +217,7 @@ container gets its environment.
 
 ### Expense documents
 
-Spliit offers users to upload images (to an AWS S3 bucket) and attach them to expenses. To enable this feature:
+Sahakosha offers users to upload images (to an AWS S3 bucket) and attach them to expenses. To enable this feature:
 
 - Follow the instructions in the _S3 bucket_ and _IAM user_ sections of [next-s3-upload](https://next-s3-upload.codingvalue.com/setup#s3-bucket) to create and set up an S3 bucket where images will be stored.
 - Update your environments variables with appropriate values:
@@ -317,7 +313,7 @@ If your environment file was created on Windows, make sure it uses **LF line end
 
 ### Analytics
 
-Spliit can report anonymous usage events to an analytics service. **It is disabled by default**: nothing is loaded and nothing is sent unless you select a provider.
+Sahakosha can report anonymous usage events to an analytics service. **It is disabled by default**: nothing is loaded and nothing is sent unless you select a provider.
 
 Select one with `ANALYTICS_PROVIDER`. The variables are read on the server, so a single Docker image can be configured when the container starts.
 
@@ -408,3 +404,14 @@ A provider supplies a transport — where events go — and optionally a `Script
 ## License
 
 MIT, see [LICENSE](./LICENSE).
+
+## Credits
+
+Sahakosha is a fork of [Spliit](https://github.com/spliit-app/spliit), created by
+[Sebastien Castiel](https://scastiel.dev) and
+[contributors](https://github.com/spliit-app/spliit/graphs/contributors), and
+released under the [MIT License](LICENSE). The original copyright notice and
+license text are kept in the [LICENSE](LICENSE) file, as the license requires.
+
+Issue numbers, the Discord server, Open Collective and Weblate links in this
+README refer to the upstream project.

@@ -24,14 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(effectiveBaseUrl),
     title: {
       default: t('metaTitle'),
-      template: '%s · Spliit',
+      template: '%s · Sahakosha',
     },
     description:
-      'Spliit is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+      'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
     openGraph: {
       title: t('metaTitle'),
       description:
-        'Spliit is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+        'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
       images: `/banner.png`,
       type: 'website',
       url: '/',
@@ -43,13 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
       images: `/banner.png`,
       title: t('metaTitle'),
       description:
-        'Spliit is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+        'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
     },
     appleWebApp: {
       capable: true,
-      title: 'Spliit',
+      title: 'Sahakosha',
     },
-    applicationName: 'Spliit',
+    applicationName: 'Sahakosha',
     icons: [
       {
         url: '/android-chrome-192x192.png',
@@ -84,7 +84,7 @@ function Content({ children }: { children: React.ReactNode }) {
               className="m-1 h-auto w-auto"
               width={(35 * 522) / 180}
               height={35}
-              alt="Spliit"
+              alt="Sahakosha"
             />
           </h1>
         </Link>
@@ -121,7 +121,7 @@ function Content({ children }: { children: React.ReactNode }) {
                 className="m-1 h-auto w-auto"
                 width={(35 * 522) / 180}
                 height={35}
-                alt="Spliit"
+                alt="Sahakosha"
               />
             </Link>
           </div>

@@ -1,5 +1,5 @@
 /*
- * Spliit service worker.
+ * Sahakosha service worker.
  *
  * A lightweight, dependency-free service worker that caches static assets to
  * save bandwidth and improve load performance, while always serving fresh data
