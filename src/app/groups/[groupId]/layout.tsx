@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     groupId,
     (name) => cookieStore.get(name)?.value,
   )
-  if (!accessible) return { title: { absolute: 'Spliit' } }
+  if (!accessible) return { title: { absolute: 'Sahakosha' } }
 
   const group = await cached.getGroup(groupId)
 
