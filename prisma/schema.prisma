@@ -24,6 +24,26 @@ model Group {
   activities   Activity[]
   createdAt    DateTime      @default(now())
   deleteAt     DateTime?
+
+  // Optional password (bcrypt/argon2 hash). Null means the group is open.
+  passwordHash String?
+
+  // Trip groups can be merged into a parent (e.g. yearly) group.
+  kind          GroupKind @default(STANDARD)
+  parentGroup   Group?    @relation("TripGroups", fields: [parentGroupId], references: [id], onDelete: SetNull)
+  parentGroupId String?
+  children      Group[]   @relation("TripGroups")
+  mergedAt      DateTime?
+
+  budgets CategoryBudget[]
+  funds   SavingsFund[]
+
+  @@index([parentGroupId])
+}
+
+enum GroupKind {
+  STANDARD
+  TRIP
 }
 
 model Participant {
@@ -33,13 +53,18 @@ model Participant {
   groupId         String
   expensesPaidBy  Expense[]
   expensesPaidFor ExpensePaidFor[]
+
+  fundMovements          FundMovement[]
+  recurringContributions RecurringContribution[]
+  fundValuations         FundValuation[]
 }
 
 model Category {
-  id       Int       @id @default(autoincrement())
+  id       Int              @id @default(autoincrement())
   grouping String
   name     String
   Expense  Expense[]
+  budgets  CategoryBudget[]
 }
 
 model Expense {
@@ -140,4 +165,101 @@ enum ActivityType {
   DELETE_EXPENSE
   SCHEDULE_GROUP_DELETION
   RESTORE_GROUP
+}
+
+// Monthly budget per category, per group (Category itself is global).
+model CategoryBudget {
+  id         String   @id
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId    String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId Int
+  // Monthly amount in minor units
+  amount     Int
+
+  @@unique([groupId, categoryId])
+}
+
+model SavingsFund {
+  id          String    @id
+  group       Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId     String
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  archivedAt  DateTime?
+
+  contributions RecurringContribution[]
+  movements     FundMovement[]
+  valuations    FundValuation[]
+
+  @@index([groupId])
+}
+
+model RecurringContribution {
+  id            String         @id
+  fund          SavingsFund    @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fundId        String
+  participant   Participant    @relation(fields: [participantId], references: [id], onDelete: Restrict)
+  participantId String
+  amount        Int
+  // NONE is not valid here (enforced in validation)
+  frequency     RecurrenceRule
+  // Day of month (1-31) for monthly/yearly; null for daily/weekly
+  anchorDay     Int?
+  nextDate      DateTime       @db.Date
+  endDate       DateTime?      @db.Date
+  active        Boolean        @default(true)
+
+  movements FundMovement[]
+
+  @@index([fundId])
+  @@index([active, nextDate])
+}
+
+enum MovementKind {
+  CONTRIBUTION
+  WITHDRAWAL
+}
+
+enum MovementSource {
+  MANUAL
+  RECURRING
+}
+
+model FundMovement {
+  id                      String                 @id
+  fund                    SavingsFund            @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fundId                  String
+  participant             Participant            @relation(fields: [participantId], references: [id], onDelete: Restrict)
+  participantId           String
+  kind                    MovementKind
+  // Always positive; sign comes from `kind`
+  amount                  Int
+  date                    DateTime               @db.Date
+  source                  MovementSource         @default(MANUAL)
+  recurringContribution   RecurringContribution? @relation(fields: [recurringContributionId], references: [id], onDelete: SetNull)
+  recurringContributionId String?
+  note                    String?
+  createdAt               DateTime               @default(now())
+
+  // Makes automatic generation idempotent
+  @@unique([recurringContributionId, date])
+  @@index([fundId, date])
+}
+
+// Append-only history of manual real-value updates.
+// Return = value - expected accumulated (contributions - withdrawals up to valuedAt).
+model FundValuation {
+  id           String      @id
+  fund         SavingsFund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fundId       String
+  value        Int
+  valuedAt     DateTime    @db.Date
+  recordedBy   Participant @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+  recordedById String
+  note         String?
+  createdAt    DateTime    @default(now())
+
+  @@index([fundId, valuedAt])
 }
