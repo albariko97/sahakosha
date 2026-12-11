@@ -1,4 +1,5 @@
 import { getCurrency } from '@/lib/currency'
+import { canAccessGroup, cookieReaderFromHeader } from '@/lib/group-access'
 import { prisma } from '@/lib/prisma'
 import { getExpenseShares } from '@/lib/shares'
 import {
@@ -46,6 +47,13 @@ export async function GET(
   { params }: { params: Promise<{ groupId: string }> },
 ) {
   const { groupId } = await params
+  if (
+    !(await canAccessGroup(
+      groupId,
+      cookieReaderFromHeader(req.headers.get('cookie')),
+    ))
+  )
+    return NextResponse.json({ error: 'Group is locked' }, { status: 401 })
   const group = await prisma.group.findUnique({
     where: { id: groupId },
     select: {

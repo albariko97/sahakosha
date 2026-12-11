@@ -1,6 +1,7 @@
 import { isValidCronAuthorization } from '@/lib/cron'
 import { env } from '@/lib/env'
 import { purgeScheduledGroups } from '@/lib/group-deletion'
+import { purgeStaleAttempts } from '@/lib/rate-limit'
 
 // Permanently deletes the groups whose deletion grace period has ended. Meant
 // to be called on a schedule, e.g. daily:
@@ -12,6 +13,11 @@ export async function GET(request: Request) {
     return new Response(null, { status: 401 })
 
   const result = await purgeScheduledGroups()
+  // Housekeeping piggybacking on the same schedule: old password-attempt
+  // counters. A failure here must not mask the result of the purge above.
+  await purgeStaleAttempts().catch((error) =>
+    console.error('Could not purge stale unlock attempts', error),
+  )
   return Response.json(result, {
     status: result.failedGroupIds.length > 0 ? 500 : 200,
     headers: { 'Cache-Control': 'no-store' },

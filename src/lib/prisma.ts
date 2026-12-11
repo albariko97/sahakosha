@@ -5,7 +5,13 @@ import {
 } from '@/lib/perf-instrumentation'
 import { PrismaPg } from '@prisma/adapter-pg'
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
+// Columns that must never leave the server. A query that needs one opts back in
+// explicitly with `omit: { <column>: false }` (see getGroupPasswordHash).
+const GLOBAL_OMIT = { group: { passwordHash: true } } as const
+
+export type AppPrismaClient = PrismaClient<never, typeof GLOBAL_OMIT>
+
+const globalForPrisma = globalThis as unknown as { prisma?: AppPrismaClient }
 
 // Prisma 7 ships a Rust-free client and requires an explicit driver adapter.
 // We use the `pg` adapter with the pooled connection string.
@@ -13,8 +19,9 @@ function createPrismaClient() {
   const adapter = new PrismaPg({
     connectionString: process.env['POSTGRES_PRISMA_URL'],
   })
-  const client = new PrismaClient({
+  const client: AppPrismaClient = new PrismaClient({
     adapter,
+    omit: GLOBAL_OMIT,
     // log: [{ emit: 'stdout', level: 'query' }],
   })
 
@@ -38,10 +45,10 @@ function createPrismaClient() {
         }
       },
     },
-  }) as unknown as PrismaClient
+  }) as unknown as AppPrismaClient
 }
 
-export let p: PrismaClient = undefined as any as PrismaClient
+export let p: AppPrismaClient = undefined as any as AppPrismaClient
 
 if (typeof window === 'undefined') {
   if (process.env['NODE_ENV'] === 'production') {

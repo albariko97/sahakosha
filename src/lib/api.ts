@@ -12,10 +12,14 @@ import { ExpenseFormValues, GroupFormValues } from '@/lib/schemas'
 // Re-exported for backwards compatibility with existing server-side importers.
 export { randomId }
 
-export async function createGroup(groupFormValues: GroupFormValues) {
+export async function createGroup(
+  groupFormValues: GroupFormValues,
+  passwordHash: string | null = null,
+) {
   return prisma.group.create({
     data: {
       id: randomId(),
+      passwordHash,
       name: groupFormValues.name,
       information: groupFormValues.information,
       currency: groupFormValues.currency,

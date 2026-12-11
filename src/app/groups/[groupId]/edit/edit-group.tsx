@@ -1,6 +1,7 @@
 'use client'
 
 import { GroupForm } from '@/components/group-form'
+import { GroupPasswordSettingsCard } from '@/components/group-password/group-password-settings-card'
 import { RuntimeFeatureFlags } from '@/lib/featureFlags'
 import { trpc } from '@/trpc/client'
 import { useCurrentGroup } from '../current-group-context'
@@ -10,7 +11,7 @@ export const EditGroup = ({
 }: {
   runtimeFeatureFlags: RuntimeFeatureFlags
 }) => {
-  const { groupId } = useCurrentGroup()
+  const { groupId, group } = useCurrentGroup()
   const { data, isLoading } = trpc.groups.getDetails.useQuery({ groupId })
   const { mutateAsync } = trpc.groups.update.useMutation()
   const utils = trpc.useUtils()
@@ -26,6 +27,14 @@ export const EditGroup = ({
       }}
       protectedParticipantIds={data?.participantsWithExpenses}
       enableGroupDeletion={runtimeFeatureFlags.enableGroupDeletion}
+      afterSubmit={
+        group && (
+          <GroupPasswordSettingsCard
+            groupId={groupId}
+            hasPassword={group.hasPassword}
+          />
+        )
+      }
     />
   )
 }

@@ -15,7 +15,7 @@ import {
   getTotalActiveUserShare,
   getTotalGroupSpending,
 } from '@/lib/totals'
-import { baseProcedure } from '@/trpc/init'
+import { groupProcedure } from '@/trpc/init'
 import { z } from 'zod'
 
 /**
@@ -26,7 +26,7 @@ import { z } from 'zod'
  * Recurring stats are range-independent (they reflect the currently active
  * subscriptions) and come from a separate query.
  */
-export const getStatsOverviewProcedure = baseProcedure
+export const getStatsOverviewProcedure = groupProcedure
   .input(
     z.object({
       groupId: z.string().min(1),

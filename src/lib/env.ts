@@ -89,6 +89,17 @@ const envSchema = z
       interpretBlankEnvVarAsUndefined,
       z.string().trim().optional(),
     ),
+    // Signs the per-group session cookies issued after a group password is
+    // entered. Required only to set or enter group passwords; unlocking fails
+    // loudly while it is unset rather than falling back to a weak default.
+    GROUP_SESSION_SECRET: z.preprocess(
+      interpretBlankEnvVarAsUndefined,
+      z
+        .string()
+        .trim()
+        .min(32, 'GROUP_SESSION_SECRET must be at least 32 characters')
+        .optional(),
+    ),
     NEXT_PUBLIC_ENABLE_RECEIPT_EXTRACT: z.preprocess(
       interpretEnvVarAsBool,
       z.boolean().default(false),

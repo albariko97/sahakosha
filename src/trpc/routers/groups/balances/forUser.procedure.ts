@@ -1,5 +1,6 @@
 import { getGroup, getGroupExpenses } from '@/lib/api'
 import { getBalances } from '@/lib/balances'
+import { canAccessGroup } from '@/lib/group-access'
 import { MAX_GROUPS_PER_QUERY } from '@/lib/group-query-limits'
 import { baseProcedure } from '@/trpc/init'
 import { z } from 'zod'
@@ -25,9 +26,12 @@ export const forUserBalancesProcedure = baseProcedure
         .max(MAX_GROUPS_PER_QUERY),
     }),
   )
-  .query(async ({ input: { groups } }) => {
+  .query(async ({ ctx, input: { groups } }) => {
     const balances = await Promise.all(
       groups.map(async ({ groupId, participantId }) => {
+        // Protected groups without a session for this browser are skipped.
+        if (!(await canAccessGroup(groupId, ctx.readCookie))) return null
+
         const group = await getGroup(groupId)
         if (!group) return null
 

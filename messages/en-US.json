@@ -593,5 +593,45 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "GroupPassword": {
+    "title": "This group is protected",
+    "description": "Enter the group password to see its expenses and balances.",
+    "passwordLabel": "Password",
+    "unlock": "Unlock",
+    "unlocking": "Unlocking…",
+    "wrongPassword": "Wrong password.",
+    "tooManyAttempts": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "notConfigured": "Group passwords are not enabled on this server (GROUP_SESSION_SECRET is missing).",
+    "genericError": "Something went wrong. Please try again.",
+    "lockedGroup": "Protected group",
+    "passwordTooShort": "The password must be at least 4 characters.",
+    "passwordTooLong": "The password must be at most 128 characters.",
+    "mismatch": "The passwords do not match.",
+    "Create": {
+      "title": "Password",
+      "description": "Optional. Anyone opening the group link will have to enter it.",
+      "enable": "Protect this group with a password",
+      "password": "Password",
+      "confirm": "Confirm password"
+    },
+    "Settings": {
+      "title": "Password",
+      "descriptionOn": "This group is protected with a password.",
+      "descriptionOff": "Anyone with the link can see this group. Add a password to protect it.",
+      "add": "Add a password",
+      "change": "Change password",
+      "remove": "Remove password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "save": "Save",
+      "cancel": "Cancel",
+      "removeDescription": "Anyone with the link will be able to see this group again.",
+      "changeDescription": "Other devices will have to enter the new password.",
+      "added": "Password added.",
+      "changed": "Password changed.",
+      "removed": "Password removed."
+    }
   }
 }

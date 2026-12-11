@@ -263,3 +263,13 @@ model FundValuation {
 
   @@index([fundId, valuedAt])
 }
+
+// Fixed-window counters for group password attempts (rate limiting). Keys are
+// `ip:<ip>:<groupId>` and `group:<groupId>`; stale rows are purged by cron.
+model GroupUnlockAttempt {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+
+  @@index([windowStart])
+}

@@ -522,5 +522,45 @@
     "updateTitle": "Actualización disponible",
     "updateDescription": "Hay una nueva versión de Spliit disponible.",
     "reload": "Recargar"
+  },
+  "GroupPassword": {
+    "title": "Este grupo está protegido",
+    "description": "Introduce la contraseña del grupo para ver sus gastos y balances.",
+    "passwordLabel": "Contraseña",
+    "unlock": "Desbloquear",
+    "unlocking": "Desbloqueando…",
+    "wrongPassword": "Contraseña incorrecta.",
+    "tooManyAttempts": "Demasiados intentos. Vuelve a intentarlo en {minutes, plural, one {# minuto} other {# minutos}}.",
+    "notConfigured": "Las contraseñas de grupo no están habilitadas en este servidor (falta GROUP_SESSION_SECRET).",
+    "genericError": "Algo salió mal. Inténtalo de nuevo.",
+    "lockedGroup": "Grupo protegido",
+    "passwordTooShort": "La contraseña debe tener al menos 4 caracteres.",
+    "passwordTooLong": "La contraseña debe tener como máximo 128 caracteres.",
+    "mismatch": "Las contraseñas no coinciden.",
+    "Create": {
+      "title": "Contraseña",
+      "description": "Opcional. Quien abra el enlace del grupo tendrá que introducirla.",
+      "enable": "Proteger este grupo con contraseña",
+      "password": "Contraseña",
+      "confirm": "Confirmar contraseña"
+    },
+    "Settings": {
+      "title": "Contraseña",
+      "descriptionOn": "Este grupo está protegido con contraseña.",
+      "descriptionOff": "Cualquiera con el enlace puede ver este grupo. Añade una contraseña para protegerlo.",
+      "add": "Añadir contraseña",
+      "change": "Cambiar contraseña",
+      "remove": "Quitar contraseña",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar nueva contraseña",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "removeDescription": "Cualquiera con el enlace podrá volver a ver este grupo.",
+      "changeDescription": "Los demás dispositivos tendrán que introducir la nueva contraseña.",
+      "added": "Contraseña añadida.",
+      "changed": "Contraseña cambiada.",
+      "removed": "Contraseña quitada."
+    }
   }
 }

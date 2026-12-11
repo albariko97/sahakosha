@@ -2,18 +2,20 @@
 
 import { DeleteGroupNotice } from '@/app/groups/[groupId]/delete-group-notice'
 import { useToast } from '@/components/ui/use-toast'
+import { GroupPasswordErrors } from '@/lib/group-password-rules'
 import { trpc } from '@/trpc/client'
 import { useTranslations } from 'next-intl'
 import { PropsWithChildren, useEffect } from 'react'
 import { CurrentGroupProvider } from './current-group-context'
 import { GroupHeader } from './group-header'
+import { GroupPasswordGate } from './group-password-gate'
 import { SaveGroupLocally } from './save-recent-group'
 
 export function GroupLayoutClient({
   groupId,
   children,
 }: PropsWithChildren<{ groupId: string }>) {
-  const { data, isLoading } = trpc.groups.get.useQuery({ groupId })
+  const { data, isLoading, error } = trpc.groups.get.useQuery({ groupId })
   const t = useTranslations('Groups.NotFound')
   const { toast } = useToast()
 
@@ -30,6 +32,12 @@ export function GroupLayoutClient({
     isLoading || !data?.group
       ? { isLoading: true as const, groupId, group: undefined }
       : { isLoading: false as const, groupId, group: data.group }
+
+  // The server refuses every query for a protected group until the password
+  // has been entered, so nothing below can render without it.
+  if (error?.message === GroupPasswordErrors.locked) {
+    return <GroupPasswordGate groupId={groupId} />
+  }
 
   if (isLoading) {
     return (

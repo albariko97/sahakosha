@@ -17,7 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/use-toast'
 import { AppRouterOutput } from '@/trpc/routers/_app'
 import { StarFilledIcon } from '@radix-ui/react-icons'
-import { Calendar, MoreHorizontal, Star, Users } from 'lucide-react'
+import { Calendar, Lock, MoreHorizontal, Star, Users } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -39,6 +39,10 @@ export function RecentGroupListCard({
   const locale = useLocale()
   const toast = useToast()
   const t = useTranslations('Groups')
+  const tPassword = useTranslations('GroupPassword')
+  // A protected group this browser has no session for: show nothing about it,
+  // not even the name remembered locally.
+  const isLocked = groupDetail?.locked === true
 
   return (
     <li key={group.id}>
@@ -57,7 +61,14 @@ export function RecentGroupListCard({
                 href={`/groups/${group.id}`}
                 className="flex-1 overflow-hidden text-ellipsis"
               >
-                {group.name}
+                {isLocked ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5" />
+                    {tPassword('lockedGroup')}
+                  </span>
+                ) : (
+                  group.name
+                )}
               </Link>
               <span className="flex-shrink-0">
                 <Button
@@ -126,7 +137,9 @@ export function RecentGroupListCard({
               </span>
             </div>
             <div className="text-muted-foreground font-normal text-xs">
-              {groupDetail ? (
+              {isLocked ? (
+                <div className="h-4" />
+              ) : groupDetail ? (
                 <div className="w-full flex items-center justify-between">
                   <div className="flex items-center">
                     <Users className="w-3 h-3 inline mr-1" />

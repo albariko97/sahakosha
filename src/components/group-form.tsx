@@ -44,7 +44,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Save, Trash2 } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { CurrencySelector } from './currency-selector'
 import { Textarea } from './ui/textarea'
@@ -60,6 +60,10 @@ export type Props = {
   defaultCurrencyCode?: string
   /** Whether to offer deleting the group (ENABLE_GROUP_DELETION). */
   enableGroupDeletion?: boolean
+  /** Rendered inside the form, just above the submit button. */
+  beforeSubmit?: ReactNode
+  /** Rendered below the submit button, above the deletion card. */
+  afterSubmit?: ReactNode
 }
 
 export function GroupForm({
@@ -68,6 +72,8 @@ export function GroupForm({
   protectedParticipantIds = [],
   defaultCurrencyCode = 'USD',
   enableGroupDeletion = false,
+  beforeSubmit,
+  afterSubmit,
 }: Props) {
   const locale = useLocale()
   const t = useTranslations('GroupForm')
@@ -380,6 +386,7 @@ export function GroupForm({
             </div>
           </CardContent>
         </Card>
+        {beforeSubmit}
         <div className="flex mt-4 gap-2">
           <SubmitButton
             loadingContent={t(group ? 'Settings.saving' : 'Settings.creating')}
@@ -394,6 +401,8 @@ export function GroupForm({
             </Button>
           )}
         </div>
+
+        {afterSubmit}
 
         {enableGroupDeletion && group && !group.deleteAt && (
           <Card className="mt-8 border-red-700">

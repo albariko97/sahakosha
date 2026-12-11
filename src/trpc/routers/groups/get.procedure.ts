@@ -1,10 +1,13 @@
 import { getGroup } from '@/lib/api'
-import { baseProcedure } from '@/trpc/init'
-import { z } from 'zod'
+import { getGroupPasswordHash } from '@/lib/group-access'
+import { groupProcedure } from '@/trpc/init'
 
-export const getGroupProcedure = baseProcedure
-  .input(z.object({ groupId: z.string().min(1) }))
-  .query(async ({ input: { groupId } }) => {
-    const group = await getGroup(groupId)
-    return { group }
-  })
+export const getGroupProcedure = groupProcedure.query(
+  async ({ input: { groupId } }) => {
+    const [group, passwordHash] = await Promise.all([
+      getGroup(groupId),
+      getGroupPasswordHash(groupId),
+    ])
+    return { group: group && { ...group, hasPassword: !!passwordHash } }
+  },
+)

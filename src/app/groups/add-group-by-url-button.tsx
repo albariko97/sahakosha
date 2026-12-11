@@ -7,10 +7,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover'
+import { GroupPasswordErrors } from '@/lib/group-password-rules'
 import { useMediaQuery } from '@/lib/hooks'
 import { trpc } from '@/trpc/client'
 import { Link as LinkIcon, Loader2, Plus, QrCode } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 type Props = {
@@ -27,6 +29,7 @@ export function AddGroupByUrlButton({ reload }: Props) {
   const [pending, setPending] = useState(false)
   const [scanMode, setScanMode] = useState(false)
   const utils = trpc.useUtils()
+  const router = useRouter()
 
   const processUrl = async (urlToProcess: string) => {
     // Parse with the URL API rather than building a RegExp from
@@ -69,6 +72,15 @@ export function AddGroupByUrlButton({ reload }: Props) {
         setScanError('')
       }
     } catch (err) {
+      // A protected group: its page asks for the password, and saves the group
+      // to the recent list once unlocked.
+      if (
+        (err as { message?: string }).message === GroupPasswordErrors.locked
+      ) {
+        setOpen(false)
+        router.push(`/groups/${groupId}`)
+        return
+      }
       setError(true)
       setScanError('')
     } finally {
