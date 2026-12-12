@@ -10,6 +10,7 @@ import { CurrentGroupProvider } from './current-group-context'
 import { GroupHeader } from './group-header'
 import { GroupPasswordGate } from './group-password-gate'
 import { SaveGroupLocally } from './save-recent-group'
+import { TripNotice } from './trips/trip-notice'
 
 export function GroupLayoutClient({
   groupId,
@@ -52,6 +53,7 @@ export function GroupLayoutClient({
     <CurrentGroupProvider {...props}>
       <GroupHeader />
       <DeleteGroupNotice />
+      <TripNotice />
       {children}
       <SaveGroupLocally />
     </CurrentGroupProvider>

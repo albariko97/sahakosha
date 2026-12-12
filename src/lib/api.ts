@@ -8,6 +8,7 @@ import { prisma } from '@/lib/prisma'
 import { randomId } from '@/lib/random'
 import { nextRecurringDate, usesAnchorDay } from '@/lib/recurrence'
 import { ExpenseFormValues, GroupFormValues } from '@/lib/schemas'
+import { TRPCError } from '@trpc/server'
 
 // Re-exported for backwards compatibility with existing server-side importers.
 export { randomId }
@@ -37,6 +38,30 @@ export async function createGroup(
   })
 }
 
+/**
+ * A trip group whose balance was merged into its household group is archived:
+ * readable, but no longer editable, since its net result already lives in the
+ * household. Reopening the trip lifts this.
+ */
+export const TRIP_MERGED = 'TRIP_MERGED'
+
+export async function assertGroupWritable(groupId: string) {
+  const group = await prisma.group.findUnique({
+    where: { id: groupId },
+    select: { mergedAt: true },
+  })
+  if (group?.mergedAt) {
+    throw new TRPCError({ code: 'CONFLICT', message: TRIP_MERGED })
+  }
+}
+
+/** Entries created by a trip merge are only removed by reopening the trip. */
+function assertNotMergeEntry(expense: { mergedFromGroupId?: string | null } | null) {
+  if (expense?.mergedFromGroupId) {
+    throw new TRPCError({ code: 'CONFLICT', message: 'TRIP_MERGE_ENTRY' })
+  }
+}
+
 export async function createExpense(
   expenseFormValues: ExpenseFormValues,
   groupId: string,
@@ -46,6 +71,7 @@ export async function createExpense(
   // unit, see `getExpenseShares`).
   expenseId: string = randomId(),
 ): Promise<Expense> {
+  await assertGroupWritable(groupId)
   const group = await getGroup(groupId)
   if (!group) throw new Error(`Invalid group ID: ${groupId}`)
 
@@ -121,7 +147,9 @@ export async function deleteExpense(
   expenseId: string,
   participantId?: string,
 ) {
+  await assertGroupWritable(groupId)
   const existingExpense = await getExpense(groupId, expenseId)
+  assertNotMergeEntry(existingExpense)
   await logActivity(groupId, ActivityType.DELETE_EXPENSE, {
     participantId,
     expenseId,
@@ -221,8 +249,10 @@ export async function updateExpense(
   const group = await getGroup(groupId)
   if (!group) throw new Error(`Invalid group ID: ${groupId}`)
 
+  await assertGroupWritable(groupId)
   const existingExpense = await getExpense(groupId, expenseId)
   if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)
+  assertNotMergeEntry(existingExpense)
 
   for (const participant of [
     expenseFormValues.paidBy,
@@ -363,6 +393,7 @@ export async function updateGroup(
   groupFormValues: GroupFormValues,
   participantId?: string,
 ) {
+  await assertGroupWritable(groupId)
   const existingGroup = await getGroup(groupId)
   if (!existingGroup) throw new Error('Invalid group ID')
 
@@ -568,6 +599,8 @@ async function createRecurringExpenses() {
         nextExpenseDate: {
           lte: utcDateFromLocal,
         },
+        // Archived trips stop materializing recurring expenses.
+        currentFrameExpense: { group: { mergedAt: null } },
       },
       include: {
         currentFrameExpense: {

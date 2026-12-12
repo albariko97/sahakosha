@@ -604,5 +604,46 @@
       "title": "Sin presupuesto",
       "description": "Categorías con gasto este mes pero sin presupuesto."
     }
+  },
+  "Trips": {
+    "title": "Viajes",
+    "description": "Grupos temporales para un viaje. Al terminar, su saldo pendiente se fusiona en este grupo como una sola entrada.",
+    "new": "Nuevo viaje",
+    "empty": "Aún no hay viajes.",
+    "open": "Abierto",
+    "mergedOn": "Fusionado el {date} · {amount}",
+    "New": {
+      "title": "Nuevo viaje",
+      "description": "Solo pueden participar miembros de este grupo. Para viajes con otras personas, usa un grupo normal.",
+      "name": "Nombre",
+      "namePlaceholder": "Viaje a la costa",
+      "participants": "Quién viaja",
+      "create": "Crear viaje",
+      "cancel": "Cancelar",
+      "error": "No se pudo crear el viaje. Inténtalo de nuevo."
+    },
+    "Notice": {
+      "title": "Viaje",
+      "description": "Parte de un grupo del hogar.",
+      "archivedTitle": "Viaje archivado",
+      "archivedDescription": "Su saldo se fusionó en el hogar el {date}. Los gastos se conservan aquí para consulta y ya no cambian el balance del hogar.",
+      "openHousehold": "Abrir el grupo del hogar",
+      "closeAndMerge": "Cerrar y fusionar",
+      "reopen": "Reabrir viaje",
+      "reopenError": "No se pudo reabrir el viaje. Inténtalo de nuevo."
+    },
+    "Merge": {
+      "title": "Cerrar y fusionar este viaje",
+      "description": "El resultado neto de cada miembro en el viaje se añade al grupo del hogar como una sola transferencia. El viaje se archiva y no se puede editar hasta reabrirlo.",
+      "rate": "Tipo de cambio",
+      "rateHelp": "Unidades de la moneda del hogar por 1 unidad de la moneda de este viaje.",
+      "settled": "Este viaje está saldado: no se añadirá nada al hogar.",
+      "entry": "{debtor} le deberá {amount} a {creditor} en «{household}».",
+      "unlinked": "Alguien con saldo en este viaje no es miembro del hogar. Salda sus cuentas antes de fusionar.",
+      "householdLocked": "Abre el grupo del hogar e introduce primero su contraseña.",
+      "error": "No se pudo fusionar el viaje. Inténtalo de nuevo.",
+      "cancel": "Cancelar",
+      "confirm": "Fusionar en el hogar"
+    }
   }
 }

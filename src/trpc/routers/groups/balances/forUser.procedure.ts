@@ -34,6 +34,8 @@ export const forUserBalancesProcedure = baseProcedure
 
         const group = await getGroup(groupId)
         if (!group) return null
+        // An archived trip's net result already lives in its household group.
+        if (group.mergedAt) return null
 
         const participant = group.participants.find(
           (p) => p.id === participantId,

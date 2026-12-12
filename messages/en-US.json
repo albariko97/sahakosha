@@ -675,5 +675,46 @@
       "title": "Without a budget",
       "description": "Categories with spending this month but no budget."
     }
+  },
+  "Trips": {
+    "title": "Trips",
+    "description": "Temporary groups for a trip. When it ends, its pending balance is merged into this group as one entry.",
+    "new": "New trip",
+    "empty": "No trips yet.",
+    "open": "Open",
+    "mergedOn": "Merged {date} · {amount}",
+    "New": {
+      "title": "New trip",
+      "description": "Only members of this group can join. For trips with other people, use a regular group.",
+      "name": "Name",
+      "namePlaceholder": "Trip to the coast",
+      "participants": "Who is going",
+      "create": "Create trip",
+      "cancel": "Cancel",
+      "error": "The trip could not be created. Please try again."
+    },
+    "Notice": {
+      "title": "Trip",
+      "description": "Part of a household group.",
+      "archivedTitle": "Trip archived",
+      "archivedDescription": "Its balance was merged into the household on {date}. The expenses stay here for reference and no longer change the household balance.",
+      "openHousehold": "Open the household group",
+      "closeAndMerge": "Close and merge",
+      "reopen": "Reopen trip",
+      "reopenError": "The trip could not be reopened. Please try again."
+    },
+    "Merge": {
+      "title": "Close and merge this trip",
+      "description": "Each member’s net result of the trip is added to the household group as a single transfer. The trip is archived and no longer editable until reopened.",
+      "rate": "Exchange rate",
+      "rateHelp": "Units of the household currency per 1 unit of this trip’s currency.",
+      "settled": "This trip is settled: nothing will be added to the household.",
+      "entry": "{debtor} will owe {creditor} {amount} in “{household}”.",
+      "unlinked": "Someone with a balance in this trip is not a member of the household. Settle them up before merging.",
+      "householdLocked": "Open the household group and enter its password first.",
+      "error": "The trip could not be merged. Please try again.",
+      "cancel": "Cancel",
+      "confirm": "Merge into household"
+    }
   }
 }

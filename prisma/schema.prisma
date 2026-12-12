@@ -34,6 +34,8 @@ model Group {
   parentGroupId String?
   children      Group[]   @relation("TripGroups")
   mergedAt      DateTime?
+  // Net-balance entries a merge of this trip created in the parent group.
+  mergeEntries  Expense[] @relation("TripMergeEntries")
 
   budgets CategoryBudget[]
   funds   SavingsFund[]
@@ -53,6 +55,11 @@ model Participant {
   groupId         String
   expensesPaidBy  Expense[]
   expensesPaidFor ExpensePaidFor[]
+
+  // In a trip group: the household participant this one stands for.
+  householdParticipant   Participant?  @relation("TripParticipants", fields: [householdParticipantId], references: [id], onDelete: SetNull)
+  householdParticipantId String?
+  tripParticipants       Participant[] @relation("TripParticipants")
 
   fundMovements          FundMovement[]
   recurringContributions RecurringContribution[]
@@ -87,6 +94,10 @@ model Expense {
   createdAt        DateTime          @default(now())
   documents        ExpenseDocument[]
   notes            String?
+
+  // Set on the net-balance entries a trip merge creates in the household group.
+  mergedFromGroup   Group?  @relation("TripMergeEntries", fields: [mergedFromGroupId], references: [id], onDelete: SetNull)
+  mergedFromGroupId String?
 
   recurrenceRule         RecurrenceRule?       @default(NONE)
   recurringExpenseLink   RecurringExpenseLink?
