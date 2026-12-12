@@ -14,12 +14,26 @@ if (process.env.S3_UPLOAD_ENDPOINT) {
   const url = new URL(process.env.S3_UPLOAD_ENDPOINT);
   remotePatterns.push({
     hostname: url.hostname,
+    // Without a port, only the protocol's default port would match.
+    port: url.port,
   })
 } else if (process.env.S3_UPLOAD_BUCKET && process.env.S3_UPLOAD_REGION) {
   // default provider
   remotePatterns.push({
     hostname: `${process.env.S3_UPLOAD_BUCKET}.s3.${process.env.S3_UPLOAD_REGION}.amazonaws.com`,
   })
+}
+
+// The CSP below allows any https: origin. A plain-http S3 endpoint (a local
+// MinIO or similar) is not covered by that, so its origin is added explicitly.
+let s3HttpOrigin = ''
+if (process.env.S3_UPLOAD_ENDPOINT) {
+  try {
+    const endpoint = new URL(process.env.S3_UPLOAD_ENDPOINT)
+    if (endpoint.protocol === 'http:') s3HttpOrigin = ' ' + endpoint.origin
+  } catch {
+    // an unparseable endpoint is reported by the env schema
+  }
 }
 
 /** @type {import('next').NextConfig} */
@@ -29,7 +43,13 @@ const nextConfig = {
   // stage copies that instead of a full production `node_modules`.
   output: 'standalone',
   images: {
-    remotePatterns
+    remotePatterns,
+    // Next refuses to optimize images served from a local/private address. A
+    // plain-http S3 endpoint is only ever a local one (MinIO and the like), so
+    // allow it in development only.
+    ...(s3HttpOrigin && process.env.NODE_ENV !== 'production'
+      ? { dangerouslyAllowLocalIP: true }
+      : {}),
   },
   reactCompiler: true,
   // Required to run in a codespace (see https://github.com/vercel/next.js/issues/58019)
@@ -66,7 +86,7 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+              `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:${s3HttpOrigin}; font-src 'self' data:; connect-src 'self' https:${s3HttpOrigin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
           },
         ],
       },
