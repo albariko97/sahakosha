@@ -562,5 +562,47 @@
       "changed": "Contraseña cambiada.",
       "removed": "Contraseña quitada."
     }
+  },
+  "Budget": {
+    "title": "Presupuesto",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "thisMonth": "Volver a este mes",
+    "addBudget": "Añadir presupuesto",
+    "setBudget": "Fijar un presupuesto para {category}",
+    "editBudget": "Editar el presupuesto de {category}",
+    "showExpenses": "Ver los gastos de {category}",
+    "empty": "Aún no hay presupuestos. Añade uno para comparar lo que gastas cada mes.",
+    "left": "Quedan {amount}",
+    "overBy": "Excedido en {amount}",
+    "category": "Categoría",
+    "chooseCategory": "Elige una categoría",
+    "monthlyAmount": "Presupuesto mensual",
+    "invalidAmount": "Introduce un importe mayor que cero.",
+    "appliesFrom": "Se aplica desde {month} en adelante. Los meses anteriores no cambian.",
+    "removeBudget": "Quitar presupuesto",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saveError": "No se pudo guardar el presupuesto. Inténtalo de nuevo.",
+    "detailsDescription": "Gastos de esta categoría durante el mes seleccionado.",
+    "detailsEmpty": "No hay gastos en esta categoría este mes.",
+    "Summary": {
+      "title": "Cierre mensual",
+      "description": "Lo que gastó el grupo este mes frente a sus presupuestos.",
+      "noBudget": "No hay presupuesto definido para este mes.",
+      "budget": "Presupuesto",
+      "spent": "Gastado",
+      "remaining": "Restante",
+      "over": "Excedido",
+      "unbudgeted": "Se gastaron {amount} en categorías sin presupuesto."
+    },
+    "Categories": {
+      "title": "Por categoría",
+      "description": "Gasto frente al presupuesto de cada categoría."
+    },
+    "Unbudgeted": {
+      "title": "Sin presupuesto",
+      "description": "Categorías con gasto este mes pero sin presupuesto."
+    }
   }
 }

@@ -633,5 +633,47 @@
       "changed": "Password changed.",
       "removed": "Password removed."
     }
+  },
+  "Budget": {
+    "title": "Budget",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "thisMonth": "Back to this month",
+    "addBudget": "Add budget",
+    "setBudget": "Set a budget for {category}",
+    "editBudget": "Edit the budget for {category}",
+    "showExpenses": "Show the expenses for {category}",
+    "empty": "No budgets yet. Add one to compare what you spend each month against it.",
+    "left": "{amount} left",
+    "overBy": "{amount} over budget",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "monthlyAmount": "Monthly budget",
+    "invalidAmount": "Enter an amount greater than zero.",
+    "appliesFrom": "Applies from {month} onwards. Earlier months are not changed.",
+    "removeBudget": "Remove budget",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saveError": "The budget could not be saved. Please try again.",
+    "detailsDescription": "Expenses in this category during the selected month.",
+    "detailsEmpty": "No expenses in this category this month.",
+    "Summary": {
+      "title": "Monthly closing",
+      "description": "What the group spent this month compared with its budgets.",
+      "noBudget": "No budget is set for this month.",
+      "budget": "Budget",
+      "spent": "Spent",
+      "remaining": "Remaining",
+      "over": "Over budget",
+      "unbudgeted": "{amount} was spent in categories without a budget."
+    },
+    "Categories": {
+      "title": "By category",
+      "description": "Spending against each category budget."
+    },
+    "Unbudgeted": {
+      "title": "Without a budget",
+      "description": "Categories with spending this month but no budget."
+    }
   }
 }

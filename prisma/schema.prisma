@@ -167,17 +167,24 @@ enum ActivityType {
   RESTORE_GROUP
 }
 
-// Monthly budget per category, per group (Category itself is global).
+// Monthly budget per category, per group (Category itself is global). Rows are
+// a history: the budget for a month is the row with the latest `effectiveFrom`
+// that is not after that month, so changing a budget never rewrites past
+// months.
 model CategoryBudget {
-  id         String   @id
-  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  groupId    String
-  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  categoryId Int
-  // Monthly amount in minor units
-  amount     Int
+  id            String   @id
+  group         Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId       String
+  category      Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId    Int
+  // First month (YYYY-MM) this amount applies from
+  effectiveFrom String
+  // Monthly amount in the group's currency, in minor units. 0 means "no budget"
+  // from `effectiveFrom` on.
+  amount        Int
 
-  @@unique([groupId, categoryId])
+  @@unique([groupId, categoryId, effectiveFrom])
+  @@index([groupId, effectiveFrom])
 }
 
 model SavingsFund {

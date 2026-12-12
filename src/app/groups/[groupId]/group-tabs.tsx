@@ -5,6 +5,7 @@ import {
   Activity,
   BarChart3,
   Info,
+  PiggyBank,
   Receipt,
   Scale,
   Settings,
@@ -29,6 +30,7 @@ export function GroupTabs({ groupId }: Props) {
     { value: 'balances', label: t('Balances.title'), Icon: Scale },
     { value: 'information', label: t('Information.title'), Icon: Info },
     { value: 'stats', label: t('Stats.title'), Icon: BarChart3 },
+    { value: 'budget', label: t('Budget.title'), Icon: PiggyBank },
     { value: 'activity', label: t('Activity.title'), Icon: Activity },
     { value: 'edit', label: t('Settings.title'), Icon: Settings },
   ]
