@@ -197,10 +197,31 @@ export async function addExpense(
   await page.waitForURL(EXPENSES_URL, { timeout: 30_000 })
 }
 
+/** Sections that live under the "More" menu rather than on the tab bar. */
+const IN_MORE_MENU: GroupTab[] = [
+  'Information',
+  'Stats',
+  'Activity',
+  'Settings',
+]
+
 export async function openTab(page: Page, tab: GroupTab): Promise<void> {
   const path = new RegExp(`/groups/[^/]+/${TAB_PATHS[tab]}(\\?|$)`)
   await clickUntil(
-    () => page.getByRole('tab', { name: tab, exact: true }).click(),
+    async () => {
+      if (!IN_MORE_MENU.includes(tab)) {
+        await page.getByRole('tab', { name: tab, exact: true }).click()
+        return
+      }
+      // Once such a page is open, the menu button carries its name instead.
+      await page
+        .getByRole('tablist')
+        .getByRole('button', {
+          name: new RegExp(`^(More|${IN_MORE_MENU.join('|')})$`),
+        })
+        .click()
+      await page.getByRole('menuitem', { name: tab, exact: true }).click()
+    },
     () => page.waitForURL(path, { timeout: 5_000 }),
   )
 }

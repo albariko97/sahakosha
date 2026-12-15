@@ -48,7 +48,7 @@ export function LoansPageClient() {
   return (
     <>
       <Card className="mb-4 border-l-4 border-l-emerald-600">
-        <CardHeader className="flex-row items-start justify-between gap-2 space-y-0">
+        <CardHeader className="flex-col items-start gap-3 space-y-0 sm:flex-row sm:justify-between">
           <div className="space-y-1.5">
             <CardTitle className="flex items-center gap-2">
               <HandCoins className="h-5 w-5" />

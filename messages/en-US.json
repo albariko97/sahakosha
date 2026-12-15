@@ -108,7 +108,8 @@
     "NotFound": {
       "text": "This group does not exist.",
       "link": "Go to recently visited groups"
-    }
+    },
+    "more": "More"
   },
   "GroupForm": {
     "title": "Group information",
@@ -715,7 +716,8 @@
       "error": "The trip could not be merged. Please try again.",
       "cancel": "Cancel",
       "confirm": "Merge into household"
-    }
+    },
+    "notInTrips": "Trips cannot have trips of their own."
   },
   "Loans": {
     "title": "Loans",
@@ -770,6 +772,132 @@
       "saveError": "The payment could not be saved. Please try again.",
       "save": "Save",
       "cancel": "Cancel"
+    }
+  },
+  "Savings": {
+    "title": "Savings",
+    "description": "Joint savings funds. They do not appear in Expenses, Balances, Stats or Budget.",
+    "newFund": "New fund",
+    "empty": "No funds yet.",
+    "archived": "Archived",
+    "pendingBadge": "{count} to confirm",
+    "netContributed": "Net contributed {amount}",
+    "value": "Value {amount}",
+    "returnAsOf": "Return {gain} as of {date}",
+    "noValuation": "No real value recorded yet.",
+    "notInTrips": "Savings are not available in trip groups.",
+    "notFound": "This fund does not exist.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "Errors": {
+      "generic": "Something went wrong. Please try again.",
+      "FUTURE_DATE": "The date cannot be in the future.",
+      "START_TOO_OLD": "The start date can be at most 2 years back.",
+      "END_BEFORE_START": "The end date is before the start date.",
+      "NEXT_IN_PAST": "The next date cannot be in the past.",
+      "FUND_ARCHIVED": "This fund is archived."
+    },
+    "FundForm": {
+      "newTitle": "New fund",
+      "editTitle": "Edit fund",
+      "name": "Name",
+      "namePlaceholder": "Trip to Japan",
+      "descriptionLabel": "Description (optional)",
+      "nameRequired": "Enter a name of at least 2 characters."
+    },
+    "Movement": {
+      "contributeTitle": "Add money",
+      "withdrawTitle": "Withdraw money",
+      "confirmTitle": "Confirm contribution from {name}",
+      "confirm": "Confirm",
+      "who": "Who",
+      "amount": "Amount",
+      "date": "Date",
+      "note": "Note (optional)",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "aboveAvailable": "This is more than the fund is estimated to hold ({amount})."
+    },
+    "Recurring": {
+      "newTitle": "Recurring contribution",
+      "editTitle": "Edit recurring contribution",
+      "description": "Each due date creates a movement that counts once you confirm it.",
+      "who": "Who",
+      "amount": "Amount",
+      "frequency": "Frequency",
+      "from": "Starts on",
+      "next": "Next date",
+      "until": "Until (optional)",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "Frequency": {
+        "DAILY": "Daily",
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly",
+        "YEARLY": "Yearly"
+      }
+    },
+    "Valuation": {
+      "title": "Update real value",
+      "description": "What the fund is worth according to your bank or broker, including that day's movements already recorded here. Ones you add afterwards count as later.",
+      "value": "Real value",
+      "date": "Date",
+      "who": "Recorded by",
+      "note": "Note (optional)",
+      "invalidValue": "Enter a value of zero or more.",
+      "expected": "Net contributed up to that date: {amount}",
+      "gain": "Return: {amount}",
+      "pendingWarning": "{count, plural, one {# movement up to that date is} other {# movements up to that date are}} still unconfirmed, so the return would look higher than it is. Confirm or discard first."
+    },
+    "Fund": {
+      "back": "All funds",
+      "edit": "Edit",
+      "expected": "Net contributed today",
+      "lastValue": "Real value on {date}",
+      "lastValueNone": "Real value",
+      "return": "Return",
+      "estimated": "Estimated value today, counting later movements: {amount}",
+      "archivedNote": "This fund is archived and read only.",
+      "contribute": "Add money",
+      "withdraw": "Withdraw",
+      "updateValue": "Update value",
+      "pending": "To confirm ({count})",
+      "confirmAll": "Confirm all",
+      "confirm": "Confirm",
+      "discard": "Discard",
+      "recurring": "Recurring contributions",
+      "configure": "Set up",
+      "noRecurring": "No recurring contributions.",
+      "Frequency": {
+        "DAILY": "daily",
+        "WEEKLY": "weekly",
+        "MONTHLY": "monthly",
+        "YEARLY": "yearly",
+        "NONE": ""
+      },
+      "nextOn": "Next on {date}",
+      "paused": "Paused",
+      "pause": "Pause",
+      "resume": "Resume",
+      "delete": "Delete",
+      "deleteRecurring": "Delete this recurring contribution?",
+      "byPerson": "Contributed per person",
+      "history": "History",
+      "movements": "Movements",
+      "valuations": "Value and return",
+      "noMovements": "No movements yet.",
+      "noValuations": "No real value recorded yet.",
+      "contribution": "Contribution",
+      "automatic": "Recurring contribution",
+      "withdrawal": "Withdrawal",
+      "deleteMovement": "Delete this movement?",
+      "deleteValuation": "Delete this value?",
+      "expectedThen": "Contributed {amount}",
+      "change": "{amount} vs. previous",
+      "cannotUndo": "This cannot be undone.",
+      "archive": "Archive fund",
+      "unarchive": "Unarchive fund",
+      "deleteFund": "Delete fund",
+      "deleteFundTitle": "Delete this fund?",
+      "deleteFundDescription": "Its movements, recurring contributions and value history are deleted too. This cannot be undone."
     }
   }
 }

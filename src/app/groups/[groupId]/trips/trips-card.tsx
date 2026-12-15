@@ -45,7 +45,7 @@ export function TripsCard() {
 
   return (
     <Card className="mb-4">
-      <CardHeader className="flex-row items-start justify-between gap-2 space-y-0">
+      <CardHeader className="flex-col items-start gap-3 space-y-0 sm:flex-row sm:justify-between">
         <div className="space-y-1.5">
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>

@@ -87,7 +87,8 @@
       "owedToYou": "Te deben",
       "youOwe": "Debes",
       "settledUp": "Estás al día en todos tus grupos."
-    }
+    },
+    "more": "Más"
   },
   "GroupForm": {
     "title": "Información del grupo",
@@ -644,7 +645,8 @@
       "error": "No se pudo fusionar el viaje. Inténtalo de nuevo.",
       "cancel": "Cancelar",
       "confirm": "Fusionar en el hogar"
-    }
+    },
+    "notInTrips": "Un viaje no puede tener viajes propios."
   },
   "Loans": {
     "title": "Préstamos",
@@ -699,6 +701,132 @@
       "saveError": "No se pudo guardar el abono. Inténtalo de nuevo.",
       "save": "Guardar",
       "cancel": "Cancelar"
+    }
+  },
+  "Savings": {
+    "title": "Ahorros",
+    "description": "Fondos de ahorro conjunto. No aparecen en Gastos, Balances, Estadísticas ni Presupuesto.",
+    "newFund": "Nuevo fondo",
+    "empty": "Aún no hay fondos.",
+    "archived": "Archivado",
+    "pendingBadge": "{count} por confirmar",
+    "netContributed": "Aportado neto {amount}",
+    "value": "Valor {amount}",
+    "returnAsOf": "Rendimiento {gain} al {date}",
+    "noValuation": "Aún no se ha registrado el valor real.",
+    "notInTrips": "Los ahorros no están disponibles en grupos de viaje.",
+    "notFound": "Este fondo no existe.",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "Errors": {
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "FUTURE_DATE": "La fecha no puede ser futura.",
+      "START_TOO_OLD": "La fecha de inicio puede ser como máximo de hace 2 años.",
+      "END_BEFORE_START": "La fecha final es anterior a la inicial.",
+      "NEXT_IN_PAST": "La próxima fecha no puede ser pasada.",
+      "FUND_ARCHIVED": "Este fondo está archivado."
+    },
+    "FundForm": {
+      "newTitle": "Nuevo fondo",
+      "editTitle": "Editar fondo",
+      "name": "Nombre",
+      "namePlaceholder": "Viaje a Japón",
+      "descriptionLabel": "Descripción (opcional)",
+      "nameRequired": "Escribe un nombre de al menos 2 caracteres."
+    },
+    "Movement": {
+      "contributeTitle": "Aportar",
+      "withdrawTitle": "Retirar",
+      "confirmTitle": "Confirmar aporte de {name}",
+      "confirm": "Confirmar",
+      "who": "Quién",
+      "amount": "Monto",
+      "date": "Fecha",
+      "note": "Nota (opcional)",
+      "invalidAmount": "Introduce un importe mayor que cero.",
+      "aboveAvailable": "Es más de lo que se estima que hay en el fondo ({amount})."
+    },
+    "Recurring": {
+      "newTitle": "Aporte recurrente",
+      "editTitle": "Editar aporte recurrente",
+      "description": "Cada vencimiento crea un movimiento que cuenta cuando lo confirmas.",
+      "who": "Quién",
+      "amount": "Monto",
+      "frequency": "Frecuencia",
+      "from": "Desde",
+      "next": "Próxima fecha",
+      "until": "Hasta (opcional)",
+      "invalidAmount": "Introduce un importe mayor que cero.",
+      "Frequency": {
+        "DAILY": "Diario",
+        "WEEKLY": "Semanal",
+        "MONTHLY": "Mensual",
+        "YEARLY": "Anual"
+      }
+    },
+    "Valuation": {
+      "title": "Actualizar valor real",
+      "description": "Lo que vale el fondo según tu banco o comisionista, incluidos los movimientos de ese día ya registrados aquí. Los que añadas después cuentan como posteriores.",
+      "value": "Valor real",
+      "date": "Fecha",
+      "who": "Lo registra",
+      "note": "Nota (opcional)",
+      "invalidValue": "Introduce un valor de cero o más.",
+      "expected": "Aportado neto hasta esa fecha: {amount}",
+      "gain": "Rendimiento: {amount}",
+      "pendingWarning": "{count, plural, one {Hay # movimiento sin confirmar} other {Hay # movimientos sin confirmar}} hasta esa fecha, así que el rendimiento se vería más alto de lo que es. Confírmalos o descártalos primero."
+    },
+    "Fund": {
+      "back": "Todos los fondos",
+      "edit": "Editar",
+      "expected": "Aportado neto hoy",
+      "lastValue": "Valor real al {date}",
+      "lastValueNone": "Valor real",
+      "return": "Rendimiento",
+      "estimated": "Valor estimado hoy, contando los movimientos posteriores: {amount}",
+      "archivedNote": "Este fondo está archivado y es de solo lectura.",
+      "contribute": "Aportar",
+      "withdraw": "Retirar",
+      "updateValue": "Actualizar valor",
+      "pending": "Por confirmar ({count})",
+      "confirmAll": "Confirmar todos",
+      "confirm": "Confirmar",
+      "discard": "Descartar",
+      "recurring": "Aportes recurrentes",
+      "configure": "Configurar",
+      "noRecurring": "No hay aportes recurrentes.",
+      "Frequency": {
+        "DAILY": "diario",
+        "WEEKLY": "semanal",
+        "MONTHLY": "mensual",
+        "YEARLY": "anual",
+        "NONE": ""
+      },
+      "nextOn": "Próximo el {date}",
+      "paused": "En pausa",
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "delete": "Eliminar",
+      "deleteRecurring": "¿Eliminar este aporte recurrente?",
+      "byPerson": "Aportado por persona",
+      "history": "Historial",
+      "movements": "Movimientos",
+      "valuations": "Valor y rendimiento",
+      "noMovements": "Aún no hay movimientos.",
+      "noValuations": "Aún no se ha registrado el valor real.",
+      "contribution": "Aporte",
+      "automatic": "Aporte recurrente",
+      "withdrawal": "Retiro",
+      "deleteMovement": "¿Eliminar este movimiento?",
+      "deleteValuation": "¿Eliminar este valor?",
+      "expectedThen": "Aportado {amount}",
+      "change": "{amount} frente al anterior",
+      "cannotUndo": "No se puede deshacer.",
+      "archive": "Archivar fondo",
+      "unarchive": "Desarchivar fondo",
+      "deleteFund": "Eliminar fondo",
+      "deleteFundTitle": "¿Eliminar este fondo?",
+      "deleteFundDescription": "También se borran sus movimientos, aportes recurrentes e historial de valor. No se puede deshacer."
     }
   }
 }

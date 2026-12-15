@@ -63,7 +63,9 @@ function assertNotLoan(expense: { loanKind?: string | null } | null) {
 }
 
 /** Entries created by a trip merge are only removed by reopening the trip. */
-function assertNotMergeEntry(expense: { mergedFromGroupId?: string | null } | null) {
+function assertNotMergeEntry(
+  expense: { mergedFromGroupId?: string | null } | null,
+) {
   if (expense?.mergedFromGroupId) {
     throw new TRPCError({ code: 'CONFLICT', message: 'TRIP_MERGE_ENTRY' })
   }
@@ -216,7 +218,8 @@ export async function restoreGroup(groupId: string, participantId?: string) {
 }
 
 export async function getGroupExpensesParticipants(groupId: string) {
-  const [payers, paidFor] = await Promise.all([
+  // Anyone with expense or savings history cannot be removed from the group.
+  const [payers, paidFor, savers] = await Promise.all([
     prisma.expense.findMany({
       where: { groupId },
       distinct: ['paidById'],
@@ -227,12 +230,24 @@ export async function getGroupExpensesParticipants(groupId: string) {
       distinct: ['participantId'],
       select: { participantId: true },
     }),
+    prisma.participant.findMany({
+      where: {
+        groupId,
+        OR: [
+          { fundMovements: { some: {} } },
+          { recurringContributions: { some: {} } },
+          { fundValuations: { some: {} } },
+        ],
+      },
+      select: { id: true },
+    }),
   ])
 
   return Array.from(
     new Set([
       ...payers.map((expense) => expense.paidById),
       ...paidFor.map((row) => row.participantId),
+      ...savers.map((participant) => participant.id),
     ]),
   )
 }

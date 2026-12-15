@@ -234,13 +234,14 @@ model RecurringContribution {
   id            String         @id
   fund          SavingsFund    @relation(fields: [fundId], references: [id], onDelete: Cascade)
   fundId        String
-  participant   Participant    @relation(fields: [participantId], references: [id], onDelete: Restrict)
+  participant   Participant    @relation(fields: [participantId], references: [id], onDelete: NoAction)
   participantId String
   amount        Int
   // NONE is not valid here (enforced in validation)
   frequency     RecurrenceRule
   // Day of month (1-31) for monthly/yearly; null for daily/weekly
   anchorDay     Int?
+  startDate     DateTime       @db.Date
   nextDate      DateTime       @db.Date
   endDate       DateTime?      @db.Date
   active        Boolean        @default(true)
@@ -256,6 +257,11 @@ enum MovementKind {
   WITHDRAWAL
 }
 
+enum MovementStatus {
+  PENDING
+  CONFIRMED
+}
+
 enum MovementSource {
   MANUAL
   RECURRING
@@ -265,12 +271,16 @@ model FundMovement {
   id                      String                 @id
   fund                    SavingsFund            @relation(fields: [fundId], references: [id], onDelete: Cascade)
   fundId                  String
-  participant             Participant            @relation(fields: [participantId], references: [id], onDelete: Restrict)
+  participant             Participant            @relation(fields: [participantId], references: [id], onDelete: NoAction)
   participantId           String
   kind                    MovementKind
   // Always positive; sign comes from `kind`
   amount                  Int
   date                    DateTime               @db.Date
+  // Planned date of an automatic movement; `date` is when the money moved
+  scheduledDate           DateTime?              @db.Date
+  // Automatic movements stay pending, and do not count, until confirmed
+  status                  MovementStatus         @default(CONFIRMED)
   source                  MovementSource         @default(MANUAL)
   recurringContribution   RecurringContribution? @relation(fields: [recurringContributionId], references: [id], onDelete: SetNull)
   recurringContributionId String?
@@ -278,7 +288,7 @@ model FundMovement {
   createdAt               DateTime               @default(now())
 
   // Makes automatic generation idempotent
-  @@unique([recurringContributionId, date])
+  @@unique([recurringContributionId, scheduledDate])
   @@index([fundId, date])
 }
 
@@ -290,7 +300,7 @@ model FundValuation {
   fundId       String
   value        Int
   valuedAt     DateTime    @db.Date
-  recordedBy   Participant @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+  recordedBy   Participant @relation(fields: [recordedById], references: [id], onDelete: NoAction)
   recordedById String
   note         String?
   createdAt    DateTime    @default(now())
