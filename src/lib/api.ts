@@ -55,6 +55,13 @@ export async function assertGroupWritable(groupId: string) {
   }
 }
 
+/** Loans are only changed from the Loans tab, which keeps their rules. */
+function assertNotLoan(expense: { loanKind?: string | null } | null) {
+  if (expense?.loanKind) {
+    throw new TRPCError({ code: 'CONFLICT', message: 'LOAN_ENTRY' })
+  }
+}
+
 /** Entries created by a trip merge are only removed by reopening the trip. */
 function assertNotMergeEntry(expense: { mergedFromGroupId?: string | null } | null) {
   if (expense?.mergedFromGroupId) {
@@ -149,6 +156,8 @@ export async function deleteExpense(
 ) {
   await assertGroupWritable(groupId)
   const existingExpense = await getExpense(groupId, expenseId)
+  if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)
+  assertNotLoan(existingExpense)
   assertNotMergeEntry(existingExpense)
   await logActivity(groupId, ActivityType.DELETE_EXPENSE, {
     participantId,
@@ -252,6 +261,7 @@ export async function updateExpense(
   await assertGroupWritable(groupId)
   const existingExpense = await getExpense(groupId, expenseId)
   if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)
+  assertNotLoan(existingExpense)
   assertNotMergeEntry(existingExpense)
 
   for (const participant of [
@@ -472,6 +482,9 @@ export async function getGroupExpenses(
     },
     where: {
       groupId,
+      // Personal loans live in their own tab (`src/trpc/routers/groups/loans`)
+      // and stay out of balances, stats, budgets and the expense list.
+      loanKind: null,
       // Search matches the title or the notes (#601).
       OR: options?.filter
         ? [
@@ -487,7 +500,7 @@ export async function getGroupExpenses(
 }
 
 export async function getGroupExpenseCount(groupId: string) {
-  return prisma.expense.count({ where: { groupId } })
+  return prisma.expense.count({ where: { groupId, loanKind: null } })
 }
 
 /**
@@ -522,8 +535,10 @@ export async function getActiveRecurringExpenses(groupId: string) {
 }
 
 export async function getExpense(groupId: string, expenseId: string) {
+  // Scoped by group: access is checked per group, so an expense id alone must
+  // not reach an expense of another (possibly password protected) group.
   return prisma.expense.findUnique({
-    where: { id: expenseId },
+    where: { id: expenseId, groupId },
     include: {
       paidBy: true,
       paidFor: true,

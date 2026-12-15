@@ -99,9 +99,25 @@ model Expense {
   mergedFromGroup   Group?  @relation("TripMergeEntries", fields: [mergedFromGroupId], references: [id], onDelete: SetNull)
   mergedFromGroupId String?
 
+  // Null for ordinary expenses. Loan rows are personal debts between two
+  // participants and never count as shared expenses.
+  loanKind   LoanKind?
+  // On a repayment: the loan it pays back.
+  loan       Expense?  @relation("LoanRepayments", fields: [loanId], references: [id], onDelete: Cascade)
+  loanId     String?
+  repayments Expense[] @relation("LoanRepayments")
+
   recurrenceRule         RecurrenceRule?       @default(NONE)
   recurringExpenseLink   RecurringExpenseLink?
   recurringExpenseLinkId String?
+
+  @@index([loanId])
+  @@index([groupId, loanKind])
+}
+
+enum LoanKind {
+  LOAN
+  REPAYMENT
 }
 
 model ExpenseDocument {

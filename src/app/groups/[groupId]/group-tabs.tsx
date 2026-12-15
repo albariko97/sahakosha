@@ -4,6 +4,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Activity,
   BarChart3,
+  HandCoins,
   Info,
   PiggyBank,
   Receipt,
@@ -13,6 +14,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from 'next/navigation'
 import { ComponentType } from 'react'
+import { useCurrentGroup } from './current-group-context'
 
 type Props = {
   groupId: string
@@ -24,10 +26,15 @@ export function GroupTabs({ groupId }: Props) {
   const value =
     pathname.replace(/\/groups\/[^\/]+\/([^/]+).*/, '$1') || 'expenses'
   const router = useRouter()
+  const { group } = useCurrentGroup()
 
   const tabs: { value: string; label: string; Icon: ComponentType<any> }[] = [
     { value: 'expenses', label: t('Expenses.title'), Icon: Receipt },
     { value: 'balances', label: t('Balances.title'), Icon: Scale },
+    // Personal loans are not offered in trip groups.
+    ...(group?.kind === 'TRIP'
+      ? []
+      : [{ value: 'loans', label: t('Loans.title'), Icon: HandCoins }]),
     { value: 'information', label: t('Information.title'), Icon: Info },
     { value: 'stats', label: t('Stats.title'), Icon: BarChart3 },
     { value: 'budget', label: t('Budget.title'), Icon: PiggyBank },

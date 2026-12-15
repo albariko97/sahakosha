@@ -7,7 +7,8 @@ export const getGroupExpenseProcedure = groupProcedure
   .input(z.object({ groupId: z.string().min(1), expenseId: z.string().min(1) }))
   .query(async ({ input: { groupId, expenseId } }) => {
     const expense = await getExpense(groupId, expenseId)
-    if (!expense) {
+    // Loans are not ordinary expenses; they are read through `groups.loans`.
+    if (!expense || expense.loanKind) {
       throw new TRPCError({
         code: 'NOT_FOUND',
         message: 'Expense not found',

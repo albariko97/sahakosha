@@ -716,5 +716,60 @@
       "cancel": "Cancel",
       "confirm": "Merge into household"
     }
+  },
+  "Loans": {
+    "title": "Loans",
+    "description": "Personal loans between two members. They are kept apart: they do not appear in Expenses, Balances, Stats or Budget.",
+    "new": "New loan",
+    "empty": "No loans yet.",
+    "noDebts": "No loan is pending.",
+    "debt": "{from} owes {to} {amount}",
+    "paidSection": "Paid off ({count})",
+    "notInTrips": "Loans are not available in trip groups.",
+    "Card": {
+      "sentence": "{lender} lent {borrower} {amount}",
+      "details": "Show details",
+      "progress": "Repaid {repaid} · {remaining} left",
+      "paid": "Paid off",
+      "addRepayment": "Record payment",
+      "noRepayments": "No payments yet.",
+      "deleteRepayment": "Delete payment",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete this loan?",
+      "deleteDescription": "The loan and all its payments are deleted. This cannot be undone.",
+      "cancel": "Cancel",
+      "error": "Something went wrong. Please try again."
+    },
+    "Form": {
+      "newTitle": "New loan",
+      "editTitle": "Edit loan",
+      "description": "Money one member lends another. It is not a shared expense.",
+      "lender": "Who lends",
+      "borrower": "Who receives",
+      "amount": "Amount",
+      "date": "Date",
+      "concept": "Concept",
+      "conceptPlaceholder": "Car repair",
+      "sentence": "{lender} lends {borrower} {amount}",
+      "samePerson": "Choose two different people.",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "titleRequired": "Describe the loan in at least 2 characters.",
+      "belowRepaid": "The amount cannot be lower than what was already repaid.",
+      "saveError": "The loan could not be saved. Please try again.",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "Repayment": {
+      "title": "Record payment",
+      "description": "{concept}: {remaining} left to repay.",
+      "amount": "Amount",
+      "date": "Date",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "tooMuch": "The payment is larger than what is left to repay.",
+      "saveError": "The payment could not be saved. Please try again.",
+      "save": "Save",
+      "cancel": "Cancel"
+    }
   }
 }

@@ -645,5 +645,60 @@
       "cancel": "Cancelar",
       "confirm": "Fusionar en el hogar"
     }
+  },
+  "Loans": {
+    "title": "Préstamos",
+    "description": "Préstamos personales entre dos miembros. Van aparte: no aparecen en Gastos, Balances, Estadísticas ni Presupuesto.",
+    "new": "Nuevo préstamo",
+    "empty": "Aún no hay préstamos.",
+    "noDebts": "No hay préstamos pendientes.",
+    "debt": "{from} le debe {amount} a {to}",
+    "paidSection": "Pagados ({count})",
+    "notInTrips": "Los préstamos no están disponibles en grupos de viaje.",
+    "Card": {
+      "sentence": "{lender} le prestó {amount} a {borrower}",
+      "details": "Ver detalle",
+      "progress": "Abonado {repaid} · falta {remaining}",
+      "paid": "Pagado",
+      "addRepayment": "Registrar abono",
+      "noRepayments": "Aún no hay abonos.",
+      "deleteRepayment": "Eliminar abono",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "deleteTitle": "¿Eliminar este préstamo?",
+      "deleteDescription": "Se borran el préstamo y todos sus abonos. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "error": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "Form": {
+      "newTitle": "Nuevo préstamo",
+      "editTitle": "Editar préstamo",
+      "description": "Dinero que un miembro le presta a otro. No es un gasto compartido.",
+      "lender": "Quién presta",
+      "borrower": "Quién recibe",
+      "amount": "Monto",
+      "date": "Fecha",
+      "concept": "Concepto",
+      "conceptPlaceholder": "Arreglo del carro",
+      "sentence": "{lender} le presta {amount} a {borrower}",
+      "samePerson": "Elige dos personas distintas.",
+      "invalidAmount": "Introduce un importe mayor que cero.",
+      "titleRequired": "Describe el préstamo con al menos 2 caracteres.",
+      "belowRepaid": "El monto no puede ser menor que lo ya abonado.",
+      "saveError": "No se pudo guardar el préstamo. Inténtalo de nuevo.",
+      "save": "Guardar",
+      "cancel": "Cancelar"
+    },
+    "Repayment": {
+      "title": "Registrar abono",
+      "description": "{concept}: faltan {remaining} por devolver.",
+      "amount": "Monto",
+      "date": "Fecha",
+      "invalidAmount": "Introduce un importe mayor que cero.",
+      "tooMuch": "El abono es mayor que lo que falta por devolver.",
+      "saveError": "No se pudo guardar el abono. Inténtalo de nuevo.",
+      "save": "Guardar",
+      "cancel": "Cancelar"
+    }
   }
 }

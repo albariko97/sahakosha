@@ -24,6 +24,7 @@ export async function GET(
       currency: true,
       currencyCode: true,
       expenses: {
+        where: { loanKind: null },
         select: {
           id: true,
           createdAt: true,
