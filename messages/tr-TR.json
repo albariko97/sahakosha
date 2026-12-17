@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "<strong>Masrafları</strong> <strong>Arkadaşlar ve Aile</strong> ile paylaş",
-    "description": "Yeni <strong>Sahakosha</strong> kurulumunuza hoş geldiniz !",
+    "description": "Yeni <strong>Spliithome</strong> kurulumunuza hoş geldiniz !",
     "button": {
       "groups": "Gruplara git",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Gruplar"
   },
   "Footer": {
-    "madeIn": "Montréal, Québec 🇨🇦'da yapıldı",
-    "builtBy": "<author>Sebastien Castiel</author> ve <source>katkıda bulunanlar</source> tarafından geliştirildi"
+    "madeIn": "Kolombiya 🇨🇴'da yapıldı",
+    "builtBy": "<author>Alvaro Yepes</author> ve <source>katkıda bulunanlar</source> tarafından geliştirildi"
   },
   "Expenses": {
     "title": "Masraflar",
@@ -453,7 +453,7 @@
   },
   "Pwa": {
     "updateTitle": "Güncelleme mevcut",
-    "updateDescription": "Sahakosha'in yeni bir sürümü mevcut.",
+    "updateDescription": "Spliithome'in yeni bir sürümü mevcut.",
     "reload": "Yeniden yükle"
   }
 }

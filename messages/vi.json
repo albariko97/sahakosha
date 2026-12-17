@@ -1,6 +1,6 @@
 {
   "Homepage": {
-    "description": "Chào mừng bạn đến với phiên bản <strong>Sahakosha</strong> mới của bạn!",
+    "description": "Chào mừng bạn đến với phiên bản <strong>Spliithome</strong> mới của bạn!",
     "title": "Chia sẻ <strong>Chi tiêu</strong> với <strong>Bạn bè & Gia đình</strong>",
     "button": {
       "groups": "Xem các nhóm",
@@ -11,8 +11,8 @@
     "groups": "Nhóm"
   },
   "Footer": {
-    "madeIn": "Made in Montréal, Québec 🇨🇦",
-    "builtBy": "Xây dựng bởi <author>Sebastien Castiel</author> và <source>các cộng sự</source>"
+    "madeIn": "Sản xuất tại Colombia 🇨🇴",
+    "builtBy": "Xây dựng bởi <author>Alvaro Yepes</author> và <source>các cộng sự</source>"
   },
   "Expenses": {
     "title": "Chi tiêu",

@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Partejatz <strong>vòstras despensas</strong> amb <strong>vòstres amics & vòstra familha</strong>",
-    "description": "Benvenguda sus vòstra novèla instància <strong>Sahakosha</strong> !",
+    "description": "Benvenguda sus vòstra novèla instància <strong>Spliithome</strong> !",
     "button": {
       "groups": "Accedir als grops",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Grops"
   },
   "Footer": {
-    "madeIn": "Fach a Montréal, Québec 🇨🇦",
-    "builtBy": "Desvolopat per <author>Sebastien Castiel</author> e <source>contributors</source>"
+    "madeIn": "Fach en Colómbia 🇨🇴",
+    "builtBy": "Desvolopat per <author>Alvaro Yepes</author> e <source>contributors</source>"
   },
   "Expenses": {
     "title": "Despensas",

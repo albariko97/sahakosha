@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Deel <strong>Uitgaven</strong> met <strong>Vrienden & Familie</strong>",
-    "description": "Welkom op je nieuwe <strong>Sahakosha</strong>-instantie!",
+    "description": "Welkom op je nieuwe <strong>Spliithome</strong>-instantie!",
     "button": {
       "groups": "Ga naar groepen",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Groepen"
   },
   "Footer": {
-    "madeIn": "Gemaakt in Montréal, Québec 🇨🇦",
-    "builtBy": "Geschreven door <author>Sebastien Castiel</author> en <source>bijdragers</source>"
+    "madeIn": "Gemaakt in Colombia 🇨🇴",
+    "builtBy": "Geschreven door <author>Alvaro Yepes</author> en <source>bijdragers</source>"
   },
   "Expenses": {
     "title": "Uitgaven",
@@ -518,7 +518,7 @@
   },
   "Pwa": {
     "updateTitle": "Update beschikbaar",
-    "updateDescription": "Er is een nieuwe versie van Sahakosha beschikbaar.",
+    "updateDescription": "Er is een nieuwe versie van Spliithome beschikbaar.",
     "reload": "Opnieuw laden"
   }
 }

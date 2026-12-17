@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Μοιράσου <strong>έξοδα</strong> με <strong>φίλους & οικογένεια</strong>",
-    "description": "Καλωσορίσατε στην νέα σας <strong>Sahakosha</strong> !",
+    "description": "Καλωσορίσατε στην νέα σας <strong>Spliithome</strong> !",
     "button": {
       "groups": "Πήγαινε στις ομάδες",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Ομάδες"
   },
   "Footer": {
-    "madeIn": "Φτιάχτηκε στο Μόντρεαλ, Κεμπέκ 🇨🇦",
-    "builtBy": "Φτιάχτηκε από <author>Sebastien Castiel</author> και τους <source>συνεργάτες</source>"
+    "madeIn": "Φτιάχτηκε στην Κολομβία 🇨🇴",
+    "builtBy": "Φτιάχτηκε από <author>Alvaro Yepes</author> και τους <source>συνεργάτες</source>"
   },
   "Expenses": {
     "title": "Έξοδα",

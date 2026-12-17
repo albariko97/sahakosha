@@ -1,19 +1,19 @@
 {
   "Homepage": {
     "title": "Jaga <strong>kulusid</strong> <strong>sõprade ja perega</strong>",
-    "description": "Tere tulemast oma uude <strong>Sahakosha</strong> i keskkonda!",
+    "description": "Tere tulemast oma uude <strong>Spliithome</strong> i keskkonda!",
     "button": {
       "groups": "Mine gruppidesse",
       "github": "GitHub"
     },
-    "metaTitle": "Sahakosha · Jaga kulusid sõprade ja perega"
+    "metaTitle": "Spliithome · Jaga kulusid sõprade ja perega"
   },
   "Header": {
     "groups": "Grupid"
   },
   "Footer": {
-    "madeIn": "Valmistatud Montréalis, Québecis 🇨🇦",
-    "builtBy": "Loonud <author>Sebastien Castiel</author> ja <source>kaasabilised</source>"
+    "madeIn": "Valmistatud Colombias 🇨🇴",
+    "builtBy": "Loonud <author>Alvaro Yepes</author> ja <source>kaasabilised</source>"
   },
   "Expenses": {
     "title": "Kulud",
@@ -559,7 +559,7 @@
   },
   "Pwa": {
     "updateTitle": "Värskendus on saadaval",
-    "updateDescription": "Sahakoshai uus versioon on saadaval.",
+    "updateDescription": "Spliithome'i uus versioon on saadaval.",
     "reload": "Lae uuesti"
   }
 }

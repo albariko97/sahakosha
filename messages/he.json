@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "שתף <strong>הוצאות</strong> עם <strong>חברים ומשפחה</strong>",
-    "description": "ברוך הבא למופע החדש שלך של <strong>Sahakosha</strong>!",
+    "description": "ברוך הבא למופע החדש שלך של <strong>Spliithome</strong>!",
     "button": {
       "groups": "עבור לקבוצות",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "קבוצות"
   },
   "Footer": {
-    "madeIn": "נבנה במונטריאול, קוויבק 🇨🇦",
-    "builtBy": "נבנה על ידי <author>סבסטיאן קסטיאל</author> ו<source>תורמים</source>"
+    "madeIn": "נבנה בקולומביה 🇨🇴",
+    "builtBy": "נבנה על ידי <author>Alvaro Yepes</author> ו<source>תורמים</source>"
   },
   "Expenses": {
     "title": "הוצאות",
@@ -453,7 +453,7 @@
   },
   "Pwa": {
     "updateTitle": "עדכון זמין",
-    "updateDescription": "גרסה חדשה של Sahakosha זמינה.",
+    "updateDescription": "גרסה חדשה של Spliithome זמינה.",
     "reload": "טען מחדש"
   }
 }

@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Partekatu <strong>gastuak lagunekin eta familiarekin</strong>",
-    "description": "Ongi etorri zure <strong>Sahakosha</strong> instantzia berrira!",
+    "description": "Ongi etorri zure <strong>Spliithome</strong> instantzia berrira!",
     "button": {
       "groups": "Joan taldeetara",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Taldeak"
   },
   "Footer": {
-    "madeIn": "Montrealen egina, Quebec 🇨🇦",
-    "builtBy": "<author>Sebastien Castiel</author> eta <source>laguntzaileek</source> egina"
+    "madeIn": "Kolonbian egina 🇨🇴",
+    "builtBy": "<author>Alvaro Yepes</author> eta <source>laguntzaileek</source> egina"
   },
   "Expenses": {
     "title": "Gastuak",
@@ -453,7 +453,7 @@
   },
   "Pwa": {
     "updateTitle": "Eguneraketa eskuragarri",
-    "updateDescription": "Sahakosha-en bertsio berri bat eskuragarri dago.",
+    "updateDescription": "Spliithome-en bertsio berri bat eskuragarri dago.",
     "reload": "Birkargatu"
   }
 }

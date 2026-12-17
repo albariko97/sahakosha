@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Jaa kulut ystävien ja perheen kanssa",
-    "description": "Tervetuloa uuteen Sahakosha-instanssiisi!",
+    "description": "Tervetuloa uuteen Spliithome-instanssiisi!",
     "button": {
       "groups": "Siirry ryhmiin",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Ryhmät"
   },
   "Footer": {
-    "madeIn": "Made in Montréal, Québec 🇨🇦",
-    "builtBy": "Tekijät: <author>Sebastien Castiel</author> ja <source>muut osallistujat</source>"
+    "madeIn": "Tehty Kolumbiassa 🇨🇴",
+    "builtBy": "Tekijät: <author>Alvaro Yepes</author> ja <source>muut osallistujat</source>"
   },
   "Expenses": {
     "title": "Kulut",
@@ -380,7 +380,7 @@
   },
   "Pwa": {
     "updateTitle": "Päivitys saatavilla",
-    "updateDescription": "Sahakoshaistä on saatavilla uusi versio.",
+    "updateDescription": "Spliithomesta on saatavilla uusi versio.",
     "reload": "Lataa uudelleen"
   }
 }

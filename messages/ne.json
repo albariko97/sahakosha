@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "<strong>खर्चहरू</strong> <strong>साथीहरू र परिवारसँग</strong> साझा गर्नुहोस्",
-    "description": "तपाईंको नयाँ <strong>Sahakosha</strong> इन्स्ट्यान्समा स्वागत छ!",
+    "description": "तपाईंको नयाँ <strong>Spliithome</strong> इन्स्ट्यान्समा स्वागत छ!",
     "button": {
       "groups": "समूहहरूमा जानुहोस्",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "समूहहरू"
   },
   "Footer": {
-    "madeIn": "मोन्ट्रियल, क्युबेकमा बनाइएको 🇨🇦",
-    "builtBy": "<author>Sebastien Castiel</author> र <source>contributors</source> द्वारा निर्माण गरिएको"
+    "madeIn": "कोलम्बियामा बनाइएको 🇨🇴",
+    "builtBy": "<author>Alvaro Yepes</author> र <source>contributors</source> द्वारा निर्माण गरिएको"
   },
   "Expenses": {
     "title": "खर्चहरू",

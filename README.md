@@ -1,60 +1,41 @@
-# Sahakosha
+<p align="center">
+  <img src="public/logo-with-text.png" alt="Spliithome" width="420" />
+</p>
 
-Sahakosha is a free and open source toolkit to share and track household and couple finances: shared expenses, balances, reimbursements and more. Deploy your own instance (see [Run in a container](#run-in-a-container) and the sections below).
+# Spliithome
 
-> Sahakosha is a fork of [Spliit](https://github.com/spliit-app/spliit) by Sebastien Castiel and contributors. See [Credits](#credits).
+Spliithome is a free and open source web app to manage the money of a home: what a household or a couple spends, who paid, what is budgeted, what is being saved and who owes whom. No ads, no account — you create a group and share its link.
 
-## Features
+It is a household-oriented mod of [Spliit](https://github.com/spliit-app/spliit), made and maintained by [Alvaro Yepes](https://github.com/albariko97) in Colombia 🇨🇴. You run your own instance.
 
-- [x] Create a group and share it with friends
-- [x] Create expenses with description
-- [x] Display group balances
-- [x] Create reimbursement expenses
-- [x] Progressive Web App
-- [x] Select all/no participant for expenses
-- [x] Split expenses unevenly [(#6)](https://github.com/spliit-app/spliit/issues/6)
-- [x] Mark a group as favorite [(#29)](https://github.com/spliit-app/spliit/issues/29)
-- [x] Tell the application who you are when opening a group [(#7)](https://github.com/spliit-app/spliit/issues/7)
-- [x] Assign a category to expenses [(#35)](https://github.com/spliit-app/spliit/issues/35)
-- [x] Search for expenses in a group [(#51)](https://github.com/spliit-app/spliit/issues/51)
-- [x] Upload and attach images to expenses [(#63)](https://github.com/spliit-app/spliit/issues/63)
-- [x] Create expense by scanning a receipt [(#23)](https://github.com/spliit-app/spliit/issues/23)
+## What this mod adds to Spliit
 
-### Possible incoming features
+- **Password-protected groups** — an optional password per group, validated on the server.
+- **Budgets per category** — monthly limits that close automatically at the end of each month.
+- **Trip groups** — keep a trip apart, close it when it ends and merge its result into the household group.
+- **Personal loans** — track money one participant lends to another, outside the shared expenses.
+- **Joint savings funds** — save together towards a goal and follow how the fund performs.
+- **Mobile-friendly navigation** — a tab bar that fits all these sections.
+- **Custom S3 endpoints** — including ones with a port or served over plain HTTP.
 
-- [ ] Ability to create recurring expenses [(#5)](https://github.com/spliit-app/spliit/issues/5)
-- [ ] Import expenses from Splitwise [(#22)](https://github.com/spliit-app/spliit/issues/22)
+## Features inherited from Spliit
+
+- Groups, expenses, balances and reimbursements
+- Even and uneven splits, recurring expenses, categories and search
+- Receipt and document uploads, with optional receipt scanning and category detection
+- Multiple currencies, activity log, CSV and JSON export
+- Installable Progressive Web App, available in many languages
 
 ## Stack
 
 - [Next.js](https://nextjs.org/) for the web application
 - [TailwindCSS](https://tailwindcss.com/) for the styling
 - [shadcn/UI](https://ui.shadcn.com/) for the UI components
-- [Prisma](https://prisma.io) to access the database
-- [Vercel](https://vercel.com/) for hosting (application and database)
+- [Prisma](https://prisma.io) and PostgreSQL for the data
 
 ## Contribute
 
-The project is open to contributions. Feel free to open an issue or even a pull-request! 
-Join the discussion in [the original Spliit Discord server](https://discord.gg/YSyVXbwvSY) for questions about the upstream project.
-
-### Contribute financially
-
-Sahakosha is free, open source, and has no ads. If you would like to support the
-project it is built on, you can support the original Spliit authors:
-
-- 🧡 [Spliit on Open Collective](https://opencollective.com/spliit) — recurring or one-time,
-- 💜 [Sponsor Sebastien Castiel](https://github.com/sponsors/scastiel).
-
-### Translation
-
-The translations are inherited from Spliit, whose [Weblate project](https://hosted.weblate.org/projects/spliit/spliit/) manages them upstream. 
-You can easily add missing translations to the project or even add a new language!
-Here is the current state of translation:
-
-<a href="https://hosted.weblate.org/engage/spliit/">
-<img src="https://hosted.weblate.org/widget/spliit/spliit/multi-auto.svg" alt="Translation status" />
-</a>
+Issues and pull requests are welcome at [albariko97/spliithome](https://github.com/albariko97/spliithome).
 
 ## Run locally
 
@@ -109,52 +90,38 @@ triggered manually and runs automatically on release tags.
 
 1. Run `npm run build-image` to build the docker image from the Dockerfile
 2. Copy the file `container.env.example` as `container.env`
-3. Run `npm run start-container` to start the postgres and the sahakosha containers
+3. Run `npm run start-container` to start the postgres and the app containers
 4. You can access the app by browsing to http://localhost:3000
 
 ## Run with Docker compose
 
-This is a sample `docker-compose.yml` file that you can use to deploy this web app.
+There is no published image to pull: build it from your checkout with `npm run build-image`, which tags it `spliithome:latest`. Then you can deploy it with a file like this:
 
 ```yaml
-name: spliit
+name: spliithome
 
 services:
   app:
-    image: ghcr.io/spliit-app/spliit:latest
-    user: "1000:1000" # change to your user id or remove if you want root
+    image: spliithome:latest
     ports:
       - "8080:3000/tcp"
     environment:
-      POSTGRES_PRISMA_URL: postgresql://spliit:spliit@database:5432/spliit
-      POSTGRES_URL_NON_POOLING: postgresql://spliit:spliit@database:5432/spliit
-    volumes:
-      - ./app/cache:/usr/app/.next/cache
+      POSTGRES_PRISMA_URL: postgresql://spliithome:change-me@database:5432/spliithome
+      POSTGRES_URL_NON_POOLING: postgresql://spliithome:change-me@database:5432/spliithome
     depends_on:
       - database
-    networks:
-      - spliit
 
   database:
-    image: postgres:17.3
-    user: "1000:1000" # same as above
+    image: postgres:17
     environment:
-      POSTGRES_USER: spliit
-      POSTGRES_PASSWORD: spliit
-      POSTGRES_DB: spliit
+      POSTGRES_USER: spliithome
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: spliithome
     volumes:
       - ./database/data:/var/lib/postgresql/data
-    networks:
-      - spliit
-
-networks:
-  spliit:
 ```
 
 The web app will then be available on your host at http://localhost:8080/.
-
-You can use named volumes in place of bind mounts if you prefer not having
-data stored inside local directories.
 
 ## Health check
 
@@ -176,7 +143,7 @@ metadata, the sitemap, `robots.txt`, and to accept server actions sent to that
 host.
 
 ```.env
-BASE_URL=https://spliit.example.com
+BASE_URL=https://spliithome.example.com
 ```
 
 Defaults to `http://localhost:3000`.
@@ -217,7 +184,7 @@ container gets its environment.
 
 ### Expense documents
 
-Sahakosha offers users to upload images (to an AWS S3 bucket) and attach them to expenses. To enable this feature:
+Spliithome offers users to upload images (to an AWS S3 bucket) and attach them to expenses. To enable this feature:
 
 - Follow the instructions in the _S3 bucket_ and _IAM user_ sections of [next-s3-upload](https://next-s3-upload.codingvalue.com/setup#s3-bucket) to create and set up an S3 bucket where images will be stored.
 - Update your environments variables with appropriate values:
@@ -313,7 +280,7 @@ If your environment file was created on Windows, make sure it uses **LF line end
 
 ### Analytics
 
-Sahakosha can report anonymous usage events to an analytics service. **It is disabled by default**: nothing is loaded and nothing is sent unless you select a provider.
+Spliithome can report anonymous usage events to an analytics service. **It is disabled by default**: nothing is loaded and nothing is sent unless you select a provider.
 
 Select one with `ANALYTICS_PROVIDER`. The variables are read on the server, so a single Docker image can be configured when the container starts.
 
@@ -401,17 +368,23 @@ Providers live in `src/lib/analytics/providers/`. Copy `console.tsx`, then regis
 
 A provider supplies a transport — where events go — and optionally a `Script` component if it needs to load an SDK.
 
+## Author
+
+**Alvaro Yepes** — [@albariko97](https://github.com/albariko97), Colombia 🇨🇴
+
 ## License
 
 MIT, see [LICENSE](./LICENSE).
 
 ## Credits
 
-Sahakosha is a fork of [Spliit](https://github.com/spliit-app/spliit), created by
+Spliithome is a fork of [Spliit](https://github.com/spliit-app/spliit), created by
 [Sebastien Castiel](https://scastiel.dev) and
 [contributors](https://github.com/spliit-app/spliit/graphs/contributors), and
 released under the [MIT License](LICENSE). The original copyright notice and
 license text are kept in the [LICENSE](LICENSE) file, as the license requires.
 
-Issue numbers, the Discord server, Open Collective and Weblate links in this
-README refer to the upstream project.
+Most translations are inherited from Spliit, whose
+[Weblate project](https://hosted.weblate.org/projects/spliit/spliit/) manages them upstream.
+If Spliithome is useful to you, consider
+[supporting the Spliit authors](https://opencollective.com/spliit).

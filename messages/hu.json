@@ -1,15 +1,15 @@
 {
   "Homepage": {
     "title": "Oszd szét a <strong>kiadásokat</strong> a <strong>barátaiddal és családoddal</strong>",
-    "description": "Üdv az <strong>Sahakosha</strong> alkalmazásban!",
+    "description": "Üdv az <strong>Spliithome</strong> alkalmazásban!",
     "button": {
       "groups": "Irány a csoportjaid",
       "github": "GitHub"
     }
   },
   "Footer": {
-    "madeIn": "Készült: Montréal, Québec 🇨🇦",
-    "builtBy": "Készítette: <author>Sebastien Castiel</author> és <source>további közreműködők</source>"
+    "madeIn": "Készült: Kolumbia 🇨🇴",
+    "builtBy": "Készítette: <author>Alvaro Yepes</author> és <source>további közreműködők</source>"
   },
   "Header": {
     "groups": "Csoportok"

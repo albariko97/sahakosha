@@ -144,7 +144,7 @@ export function AddGroupByUrlButton({ reload }: Props) {
             <Input
               type="url"
               required
-              placeholder="https://sahakosha.example.com/..."
+              placeholder="https://spliithome.example.com/..."
               className="flex-1 min-w-[200px] text-base"
               value={url}
               disabled={pending}

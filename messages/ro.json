@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "Distribuie <strong>Cheltuielile</strong> cu <strong>Prietenii & Familia</strong>",
-    "description": "Bine ai venit pe noua ta instanță de <strong>Sahakosha</strong> !",
+    "description": "Bine ai venit pe noua ta instanță de <strong>Spliithome</strong> !",
     "button": {
       "groups": "Mergi la grupuri",
       "github": "GitHub"
@@ -11,8 +11,8 @@
     "groups": "Grupuri"
   },
   "Footer": {
-    "madeIn": "Dezvoltat în Montréal, Québec 🇨🇦",
-    "builtBy": "Dezvoltat de către <author>Sebastien Castiel</author> și <source>contribuitori</source>"
+    "madeIn": "Dezvoltat în Columbia 🇨🇴",
+    "builtBy": "Dezvoltat de către <author>Alvaro Yepes</author> și <source>contribuitori</source>"
   },
   "Expenses": {
     "title": "Cheltuieli",
@@ -390,7 +390,7 @@
   },
   "Pwa": {
     "updateTitle": "Actualizare disponibilă",
-    "updateDescription": "O nouă versiune de Sahakosha este disponibilă.",
+    "updateDescription": "O nouă versiune de Spliithome este disponibilă.",
     "reload": "Reîncarcă"
   }
 }

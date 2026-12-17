@@ -24,32 +24,30 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(effectiveBaseUrl),
     title: {
       default: t('metaTitle'),
-      template: '%s · Sahakosha',
+      template: '%s · Spliithome',
     },
     description:
-      'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+      'Spliithome is a web app to manage shared household and couple finances: shared expenses, budgets, savings funds, trips and personal loans. No ads, no account.',
     openGraph: {
       title: t('metaTitle'),
       description:
-        'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+        'Spliithome is a web app to manage shared household and couple finances: shared expenses, budgets, savings funds, trips and personal loans. No ads, no account.',
       images: `/banner.png`,
       type: 'website',
       url: '/',
     },
     twitter: {
       card: 'summary_large_image',
-      creator: '@scastiel',
-      site: '@scastiel',
       images: `/banner.png`,
       title: t('metaTitle'),
       description:
-        'Sahakosha is a minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+        'Spliithome is a web app to manage shared household and couple finances: shared expenses, budgets, savings funds, trips and personal loans. No ads, no account.',
     },
     appleWebApp: {
       capable: true,
-      title: 'Sahakosha',
+      title: 'Spliithome',
     },
-    applicationName: 'Sahakosha',
+    applicationName: 'Spliithome',
     icons: [
       {
         url: '/android-chrome-192x192.png',
@@ -66,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#047857',
+  themeColor: '#1967d6',
 }
 
 function Content({ children }: { children: React.ReactNode }) {
@@ -82,9 +80,9 @@ function Content({ children }: { children: React.ReactNode }) {
             <Image
               src="/logo-with-text.png"
               className="m-1 h-auto w-auto"
-              width={(35 * 522) / 180}
+              width={(35 * 519) / 180}
               height={35}
-              alt="Sahakosha"
+              alt="Spliithome"
             />
           </h1>
         </Link>
@@ -119,9 +117,9 @@ function Content({ children }: { children: React.ReactNode }) {
               <Image
                 src="/logo-with-text.png"
                 className="m-1 h-auto w-auto"
-                width={(35 * 522) / 180}
+                width={(35 * 519) / 180}
                 height={35}
-                alt="Sahakosha"
+                alt="Spliithome"
               />
             </Link>
           </div>
@@ -130,13 +128,17 @@ function Content({ children }: { children: React.ReactNode }) {
             <span>
               {t.rich('Footer.builtBy', {
                 author: (txt) => (
-                  <a href="https://scastiel.dev" target="_blank" rel="noopener">
+                  <a
+                    href="https://github.com/albariko97"
+                    target="_blank"
+                    rel="noopener"
+                  >
                     {txt}
                   </a>
                 ),
                 source: (txt) => (
                   <a
-                    href="https://github.com/spliit-app/spliit/graphs/contributors"
+                    href="https://github.com/albariko97/spliithome/graphs/contributors"
                     target="_blank"
                     rel="noopener"
                   >
@@ -167,7 +169,7 @@ export default async function RootLayout({
       dir={['ar', 'he'].includes(locale) ? 'rtl' : 'ltr'}
       suppressHydrationWarning
     >
-      <ApplePwaSplash icon="/logo-with-text.png" color="#047857" />
+      <ApplePwaSplash icon="/logo-with-text.png" color="#1967d6" />
       <body className="min-h-[100dvh] flex flex-col items-stretch bg-slate-50 bg-opacity-30 dark:bg-background">
         <NextIntlClientProvider messages={messages}>
           {/* Rendered inside the provider because it reads translations via

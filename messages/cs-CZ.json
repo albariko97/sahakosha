@@ -1,19 +1,19 @@
 {
   "Homepage": {
     "title": "Sdílejte <strong>výdaje</strong> s <strong>přáteli a rodinou</strong>",
-    "description": "Vítejte ve své nové instanci <strong>Sahakoshau</strong>!",
+    "description": "Vítejte ve své nové instanci <strong>Spliithome</strong>!",
     "button": {
       "groups": "Přejít na skupiny",
       "github": "GitHub"
     },
-    "metaTitle": "Sahakosha · Sdílejte výdaje s přáteli a rodinou"
+    "metaTitle": "Spliithome · Sdílejte výdaje s přáteli a rodinou"
   },
   "Header": {
     "groups": "Skupiny"
   },
   "Footer": {
-    "madeIn": "Vyrobeno v Montréalu, Québec 🇨🇦",
-    "builtBy": "Vytvořil <author>Sebastien Castiel</author> a <source>další přispěvatelé</source>"
+    "madeIn": "Vyrobeno v Kolumbii 🇨🇴",
+    "builtBy": "Vytvořil <author>Alvaro Yepes</author> a <source>další přispěvatelé</source>"
   },
   "Expenses": {
     "title": "Výdaje",
@@ -539,7 +539,7 @@
   },
   "Pwa": {
     "updateTitle": "Je k dispozici aktualizace",
-    "updateDescription": "Je k dispozici nová verze aplikace Sahakosha.",
+    "updateDescription": "Je k dispozici nová verze aplikace Spliithome.",
     "reload": "Obnovit"
   },
   "Errors": {

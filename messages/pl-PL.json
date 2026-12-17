@@ -1,19 +1,19 @@
 {
   "Homepage": {
     "title": "Dziel <strong>wydatki</strong> z <strong>rodziną i przyjaciółmi</strong>",
-    "description": "Witaj w swojej nowej instancji <strong>Sahakosha</strong>!",
+    "description": "Witaj w swojej nowej instancji <strong>Spliithome</strong>!",
     "button": {
       "groups": "Przejdź do grup",
       "github": "GitHub"
     },
-    "metaTitle": "Sahakosha · Dziel wydatki ze znajomymi i rodziną"
+    "metaTitle": "Spliithome · Dziel wydatki ze znajomymi i rodziną"
   },
   "Header": {
     "groups": "Grupy"
   },
   "Footer": {
-    "madeIn": "Stworzone w Montréalu, Québec 🇨🇦",
-    "builtBy": "Napisane przez <author>Sebastien Castiela</author> i <source>kontrybutorów</source>"
+    "madeIn": "Stworzone w Kolumbii 🇨🇴",
+    "builtBy": "Napisane przez <author>Alvaro Yepes</author> i <source>kontrybutorów</source>"
   },
   "Expenses": {
     "title": "Wydatki",
@@ -501,7 +501,7 @@
   },
   "Pwa": {
     "updateTitle": "Dostępna aktualizacja",
-    "updateDescription": "Dostępna jest nowa wersja Sahakosha.",
+    "updateDescription": "Dostępna jest nowa wersja Spliithome.",
     "reload": "Załaduj ponownie"
   },
   "Errors": {

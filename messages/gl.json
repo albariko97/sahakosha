@@ -1,8 +1,8 @@
 {
   "Homepage": {
     "title": "Comparte <strong>gastos</strong> con <strong>amigos e familia</strong>",
-    "metaTitle": "Sahakosha · Comparte gastos con amigos e familia",
-    "description": "Dámosche a benvida á túa nova instancia de <strong>Sahakosha</strong>!",
+    "metaTitle": "Spliithome · Comparte gastos con amigos e familia",
+    "description": "Dámosche a benvida á túa nova instancia de <strong>Spliithome</strong>!",
     "button": {
       "groups": "Vai aos grupos",
       "github": "GitHub"
@@ -12,8 +12,8 @@
     "groups": "Grupos"
   },
   "Footer": {
-    "madeIn": "Feito en Montréal, Québec 🇨🇦",
-    "builtBy": "Creado por <author>Sebastien Castiel</author> e <source>colaboradores</source>"
+    "madeIn": "Feito en Colombia 🇨🇴",
+    "builtBy": "Creado por <author>Alvaro Yepes</author> e <source>colaboradores</source>"
   },
   "Expenses": {
     "title": "Gastos",

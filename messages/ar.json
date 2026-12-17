@@ -1,7 +1,7 @@
 {
   "Homepage": {
     "title": "مشاركة <strong>المصاريف</strong> مع <strong>الأصدقاء والعائلة</strong>",
-    "description": "مرحبًا بك في تطبيق <strong>Sahakosha</strong> الخاص بك!",
+    "description": "مرحبًا بك في تطبيق <strong>Spliithome</strong> الخاص بك!",
     "button": {
       "groups": "الذهاب إلى المجموعات",
       "github": "جيت هاب"
@@ -11,8 +11,8 @@
     "groups": "المجموعات"
   },
   "Footer": {
-    "madeIn": "صُنع في مونتريال، كيبك 🇨🇦",
-    "builtBy": "تطوير <author>سيباستيان كاستيل</author> و <source>المساهمين</source>"
+    "madeIn": "صُنع في كولومبيا 🇨🇴",
+    "builtBy": "تطوير <author>Alvaro Yepes</author> و <source>المساهمين</source>"
   },
   "Expenses": {
     "title": "المصاريف",

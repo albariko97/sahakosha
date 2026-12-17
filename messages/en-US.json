@@ -1,8 +1,8 @@
 {
   "Homepage": {
-    "title": "Share <strong>Expenses</strong> with <strong>Friends & Family</strong>",
-    "metaTitle": "Sahakosha · Share Expenses with Friends & Family",
-    "description": "Welcome to your new <strong>Sahakosha</strong> instance !",
+    "title": "Manage your <strong>home finances</strong>, <strong>together</strong>",
+    "metaTitle": "Spliithome · Share Expenses with Friends & Family",
+    "description": "<strong>Spliithome</strong> keeps the money of a household or a couple in one place: shared expenses, budgets, savings funds, trips and personal loans.",
     "button": {
       "groups": "Go to groups",
       "github": "GitHub"
@@ -19,8 +19,8 @@
     "retry": "Try again"
   },
   "Footer": {
-    "madeIn": "Made in Montréal, Québec 🇨🇦",
-    "builtBy": "Built by <author>Sebastien Castiel</author> and <source>contributors</source>"
+    "madeIn": "Made in Colombia 🇨🇴",
+    "builtBy": "Built by <author>Alvaro Yepes</author>, based on Spliit by Sebastien Castiel and <source>contributors</source>"
   },
   "Expenses": {
     "title": "Expenses",
@@ -592,7 +592,7 @@
   },
   "Pwa": {
     "updateTitle": "Update available",
-    "updateDescription": "A new version of Sahakosha is available.",
+    "updateDescription": "A new version of Spliithome is available.",
     "reload": "Reload"
   },
   "GroupPassword": {

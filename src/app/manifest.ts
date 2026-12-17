@@ -2,15 +2,15 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Sahakosha',
-    short_name: 'Sahakosha',
+    name: 'Spliithome',
+    short_name: 'Spliithome',
     description:
-      'A minimalist web application to share expenses with friends and family. No ads, no account, no problem.',
+      'Spliithome is a web app to manage shared household and couple finances: shared expenses, budgets, savings funds, trips and personal loans. No ads, no account.',
     start_url: '/groups',
     id: '/groups',
     display: 'standalone',
     background_color: '#fff',
-    theme_color: '#047857',
+    theme_color: '#1967d6',
     icons: [
       {
         src: '/logo/48x48.png',

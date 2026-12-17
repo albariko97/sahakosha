@@ -1,12 +1,12 @@
 {
   "Homepage": {
     "title": "Rannit <strong>ho tispignoù</strong> gant <strong>ho Mignoned & ho Familh</strong>",
-    "metaTitle": "Sahakosha · Rannañ Dispignoù gant Mignoned & Familh",
+    "metaTitle": "Spliithome · Rannañ Dispignoù gant Mignoned & Familh",
     "button": {
       "github": "GitHub",
       "groups": "Mont d'ar strolladoù"
     },
-    "description": "Donemat deoc'h war hoc'h istañs nevez <strong>Sahakosha</strong> !"
+    "description": "Donemat deoc'h war hoc'h istañs nevez <strong>Spliithome</strong> !"
   },
   "Header": {
     "groups": "Strolladoù"
@@ -19,8 +19,8 @@
     "retry": "Klaskit en-dro"
   },
   "Footer": {
-    "madeIn": "Graet e Montreal, Kebek 🇨🇦",
-    "builtBy": "Savet gant <author>Sebastien Castiel</author> ha <source>perzhidi</source>"
+    "madeIn": "Graet e Kolombia 🇨🇴",
+    "builtBy": "Savet gant <author>Alvaro Yepes</author> ha <source>perzhidi</source>"
   },
   "Expenses": {
     "title": "Dispignoù",

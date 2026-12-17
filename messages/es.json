@@ -1,8 +1,8 @@
 {
   "Homepage": {
-    "title": "Comparte <strong>Gastos</strong> con <strong>Amigos y Familia</strong>",
-    "metaTitle": "Sahakosha · Comparte gastos con amigos y familia",
-    "description": "¡Te damos la bienvenida a tu nueva instancia de <strong>Sahakosha</strong>!",
+    "title": "Las <strong>cuentas de tu hogar</strong>, <strong>en equipo</strong>",
+    "metaTitle": "Spliithome · Comparte gastos con amigos y familia",
+    "description": "<strong>Spliithome</strong> reúne el dinero del hogar o de la pareja en un solo lugar: gastos compartidos, presupuestos, fondos de ahorro, viajes y préstamos personales.",
     "button": {
       "groups": "Ir a grupos",
       "github": "GitHub"
@@ -12,8 +12,8 @@
     "groups": "Grupos"
   },
   "Footer": {
-    "madeIn": "Hecho en Montréal, Québec 🇨🇦",
-    "builtBy": "Desarrollado por <author>Sebastien Castiel</author> y <source>colaboradores</source>"
+    "madeIn": "Hecho en Colombia 🇨🇴",
+    "builtBy": "Desarrollado por <author>Alvaro Yepes</author>, basado en Spliit de Sebastien Castiel y <source>colaboradores</source>"
   },
   "Expenses": {
     "title": "Gastos",
@@ -521,7 +521,7 @@
   },
   "Pwa": {
     "updateTitle": "Actualización disponible",
-    "updateDescription": "Hay una nueva versión de Sahakosha disponible.",
+    "updateDescription": "Hay una nueva versión de Spliithome disponible.",
     "reload": "Recargar"
   },
   "GroupPassword": {
